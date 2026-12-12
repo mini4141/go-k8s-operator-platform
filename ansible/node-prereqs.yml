@@ -1,0 +1,50 @@
+# Node prerequisites for tenant workloads. Idempotent: a second run reports changed=0.
+- name: Node prerequisites
+  hosts: workload_nodes
+  gather_facts: false
+  tasks:
+    - name: Python for Ansible modules (the node image ships without it)
+      ansible.builtin.raw: command -v python3 >/dev/null || (apt-get update -qq && apt-get install -y -qq python3-minimal >/dev/null && echo installed)
+      register: py
+      changed_when: "'installed' in py.stdout"
+
+    - name: Gather facts
+      ansible.builtin.setup:
+        gather_subset: [min]
+
+    - name: Kernel settings file for pod networking
+      ansible.builtin.copy:
+        dest: /etc/sysctl.d/90-platform.conf
+        content: |
+          net.ipv4.ip_forward = 1
+          net.ipv4.conf.all.rp_filter = 0
+        mode: "0644"
+      notify: Apply sysctl
+
+    - name: Registry mirror so the node pulls the platform images from the local registry
+      ansible.builtin.copy:
+        dest: "/etc/containerd/certs.d/{{ local_registry_host }}/hosts.toml"
+        content: |
+          [host."{{ local_registry_endpoint }}"]
+        mode: "0644"
+
+    - name: Container runtime is running
+      ansible.builtin.command: systemctl is-active containerd
+      register: containerd
+      changed_when: false
+      failed_when: containerd.stdout != "active"
+
+    - name: Platform marker with the prerequisite version
+      ansible.builtin.copy:
+        dest: /etc/platform/node-prereqs
+        content: "version=1\nrole=workload\n"
+        mode: "0644"
+
+    - name: Report
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}: containerd {{ containerd.stdout }}, os {{ ansible_facts.distribution }} {{ ansible_facts.distribution_version }}"
+
+  handlers:
+    - name: Apply sysctl
+      ansible.builtin.command: sysctl -p /etc/sysctl.d/90-platform.conf
+      changed_when: true

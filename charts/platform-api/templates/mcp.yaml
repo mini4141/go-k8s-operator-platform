@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: platform-mcp
+  namespace: {{ .Release.Namespace }}
+  labels: {{- include "platform-api.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: platform-mcp}
+  template:
+    metadata:
+      labels: {app: platform-mcp, version: v1}
+      annotations:
+        {{- toYaml .Values.sidecar | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true}
+      containers:
+        - name: mcp
+          image: "{{ .Values.mcp.image.repository }}:{{ .Values.mcp.image.tag }}"
+          imagePullPolicy: {{ .Values.mcp.image.pullPolicy }}
+          env:
+            - {name: API_URL, value: "http://platform-api.{{ .Release.Namespace }}.svc.cluster.local"}
+          ports:
+            - {name: http, containerPort: 8080}
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: platform-mcp
+  namespace: {{ .Release.Namespace }}
+  labels: {{- include "platform-api.labels" . | nindent 4 }}
+spec:
+  selector: {app: platform-mcp}
+  ports:
+    - {name: http, port: 80, targetPort: http}

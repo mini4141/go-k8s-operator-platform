@@ -1,0 +1,38 @@
+# In-cluster Git server (smart HTTP). ArgoCD follows it; scripts push to it through a port-forward.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gitops
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitserver
+  namespace: gitops
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: gitserver}}
+  template:
+    metadata:
+      labels: {app: gitserver}
+    spec:
+      containers:
+        - name: gitserver
+          image: IMAGE
+          ports: [{name: http, containerPort: 8080}]
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+          resources:
+            requests: {cpu: 10m, memory: 24Mi}
+            limits: {memory: 128Mi}
+          volumeMounts: [{name: repos, mountPath: /srv/git}]
+      volumes: [{name: repos, emptyDir: {}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gitserver
+  namespace: gitops
+spec:
+  selector: {app: gitserver}
+  ports: [{name: http, port: 8080, targetPort: http}]

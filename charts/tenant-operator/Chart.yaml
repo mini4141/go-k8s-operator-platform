@@ -1,0 +1,6 @@
+apiVersion: v2
+name: tenant-operator
+description: Go operator that turns a Tenant resource into an isolated environment
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

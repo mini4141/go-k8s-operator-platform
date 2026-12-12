@@ -1,0 +1,11 @@
+# The kind node is a Docker container; Ansible connects through the Docker socket.
+all:
+  children:
+    workload_nodes:
+      hosts:
+        gkop-control-plane:
+          ansible_connection: community.docker.docker
+          ansible_python_interpreter: /usr/bin/python3
+      vars:
+        local_registry_host: "localhost:5001"
+        local_registry_endpoint: "http://gkop-registry:5000"

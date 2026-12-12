@@ -1,0 +1,12 @@
+/.env
+.local/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+tfplan
+kubeconfig*
+*.pem
+*.key
+/bin/
+test-reports/

@@ -1,0 +1,12 @@
+# istiod with small requests; sidecars ask for 10m / 40Mi unless a pod overrides it.
+pilot:
+  resources: {requests: {cpu: 50m, memory: 128Mi}}
+  autoscaleEnabled: false
+global:
+  proxy:
+    resources:
+      requests: {cpu: 10m, memory: 40Mi}
+      limits: {cpu: 500m, memory: 256Mi}
+meshConfig:
+  accessLogFile: /dev/stdout
+  accessLogEncoding: JSON

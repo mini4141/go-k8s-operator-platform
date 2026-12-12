@@ -35,9 +35,9 @@ Don't swap an item for an alternative. If a library is unavailable or broken, us
 
 ## 4. Cloud account rules
 
-- Profile: **`go-k8s-operator-platform-deployer`**. Always pass it explicitly, either as `--profile go-k8s-operator-platform-deployer` or by exporting `AWS_PROFILE=go-k8s-operator-platform-deployer` inside the scripts. Never use the default profile or any other profile.
+- Profile: **`deployer`**. Always pass it explicitly, either as `--profile deployer` or by exporting `AWS_PROFILE=deployer` inside the scripts. Never use the default profile or any other profile.
 - Region: **`ap-southeast-2`** for everything except global services such as CloudFront and IAM.
-- The profile has `PowerUserAccess` + `IAMFullAccess`. Start Phase 2 with `aws sts get-caller-identity --profile go-k8s-operator-platform-deployer`. If that fails, stop and write the reason at the top of `PROGRESS.md`.
+- The profile has `PowerUserAccess` + `IAMFullAccess`. Start Phase 2 with `aws sts get-caller-identity --profile deployer`. If that fails, stop and write the reason at the top of `PROGRESS.md`.
 - Tag every resource with `Project=go-k8s-operator-platform`, `Ephemeral=true`, `ManagedBy=<tool>` and `Owner=alvieirvansyah`.
 - Use AWS only. Where a requirement names another hyperscaler, use the equivalent stated in `SPECS.md`.
 - IaC: Terraform (`infra/`). Don't create resources by hand in the console: every cloud resource comes from code in `infra/`. Keep IaC state local and gitignored.

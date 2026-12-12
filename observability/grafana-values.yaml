@@ -1,0 +1,23 @@
+# grafana/grafana with Prometheus and Loki provisioned and anonymous read-only access.
+testFramework: {enabled: false}
+persistence: {enabled: false}
+resources:
+  requests: {cpu: 20m, memory: 96Mi}
+  limits: {memory: 256Mi}
+grafana.ini:
+  analytics: {reporting_enabled: false, check_for_updates: false}
+  auth.anonymous: {enabled: true, org_role: Viewer}
+  users: {default_theme: dark}
+  dashboards: {default_home_dashboard_path: /var/lib/grafana/dashboards/default/tenants.json}
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - {name: Prometheus, type: prometheus, uid: prometheus, url: "http://prometheus-server.monitoring.svc", isDefault: true}
+      - {name: Loki, type: loki, uid: loki, url: "http://loki.monitoring.svc:3100"}
+dashboardProviders:
+  dashboardproviders.yaml:
+    apiVersion: 1
+    providers:
+      - {name: default, orgId: 1, folder: "", type: file, disableDeletion: true, options: {path: /var/lib/grafana/dashboards/default}}
+# dashboards.default.tenants.json is passed with --set-file from observability/grafana/tenants.json

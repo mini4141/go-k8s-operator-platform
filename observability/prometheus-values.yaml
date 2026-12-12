@@ -1,0 +1,24 @@
+# prometheus-community/prometheus: server only. The default kubernetes-pods job scrapes
+# every pod with prometheus.io/* annotations (operator, API, tenant workloads).
+alertmanager: {enabled: false}
+kube-state-metrics: {enabled: false}
+prometheus-node-exporter: {enabled: false}
+prometheus-pushgateway: {enabled: false}
+server:
+  persistentVolume: {enabled: false}
+  retention: 1d
+  global: {scrape_interval: 15s, evaluation_interval: 15s}
+  resources:
+    requests: {cpu: 50m, memory: 200Mi}
+    limits: {memory: 600Mi}
+configmapReload:
+  prometheus:
+    resources:
+      requests: {cpu: 5m, memory: 16Mi}
+serverFiles:
+  recording_rules.yml:
+    groups:
+      - name: tenants
+        rules:
+          - record: platform:tenants_ready
+            expr: sum(tenants_total{phase="Ready"})

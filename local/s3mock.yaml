@@ -1,0 +1,36 @@
+# Local stand-in for S3 (MinIO no longer publishes images; see docs/DECISIONS.md).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: storage
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: s3
+  namespace: storage
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: s3}}
+  template:
+    metadata:
+      labels: {app: s3}
+    spec:
+      containers:
+        - name: s3mock
+          image: adobe/s3mock:5.2.3
+          env:
+            - {name: COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS, value: tenant-exports}
+          ports: [{name: http, containerPort: 9090}]
+          resources:
+            requests: {cpu: 20m, memory: 160Mi}
+            limits: {memory: 384Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: s3
+  namespace: storage
+spec:
+  selector: {app: s3}
+  ports: [{name: http, port: 9090, targetPort: http}]

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: platform-apps
+description: ArgoCD app of apps. Renders one Application per platform component.
+type: application
+version: 0.1.0

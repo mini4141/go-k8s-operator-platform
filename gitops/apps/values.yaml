@@ -1,0 +1,11 @@
+# Set by the root Application (scripts/bootstrap.sh) for each environment.
+repoURL: http://gitserver.gitops.svc.cluster.local:8080/platform.git
+revision: main
+imageRegistry: localhost:5001
+imageTag: "0.1.0"
+aws:
+  region: ap-southeast-2
+  exportBucket: tenant-exports
+  s3Endpoint: ""
+  irsaRoleArn: ""
+  localAccessKey: ""

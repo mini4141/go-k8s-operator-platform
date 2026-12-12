@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: platform-api
+  namespace: {{ .Release.Namespace }}
+  labels: {{- include "platform-api.labels" . | nindent 4 }}
+  {{- with .Values.aws.irsaRoleArn }}
+  annotations:
+    eks.amazonaws.com/role-arn: {{ . | quote }}
+  {{- end }}
+---
+# The API reads and creates Tenants; the operator does the rest.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: platform-api
+  labels: {{- include "platform-api.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [platform.example.dev]
+    resources: [tenants]
+    verbs: [get, list, watch, create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: platform-api
+  labels: {{- include "platform-api.labels" . | nindent 4 }}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: platform-api}
+subjects:
+  - {kind: ServiceAccount, name: platform-api, namespace: {{ .Release.Namespace }}}
+---
+{{ include "platform-api.deployment" (dict "root" . "version" "stable") }}
+{{- if .Values.api.canary }}
+---
+{{ include "platform-api.deployment" (dict "root" . "version" "canary") }}
+{{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: platform-api
+  namespace: {{ .Release.Namespace }}
+  labels: {{- include "platform-api.labels" . | nindent 4 }}
+spec:
+  selector: {app: platform-api}
+  ports:
+    - {name: http, port: 80, targetPort: http}

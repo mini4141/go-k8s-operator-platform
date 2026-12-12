@@ -1,0 +1,54 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version-file: go.mod}
+      - uses: hashicorp/setup-terraform@v3
+      - uses: azure/setup-helm@v4
+      - name: Lint (shell syntax, gofmt, Terraform, Helm, Kustomize)
+        run: |
+          for f in scripts/*.sh tests/integration/*.sh; do bash -n "$f"; done
+          test -z "$(gofmt -l operator api mcp tools)"
+          terraform fmt -check -recursive infra
+          terraform -chdir=infra init -backend=false -input=false >/dev/null && terraform -chdir=infra validate
+          helm lint charts/tenant-operator charts/platform-api gitops/apps
+          kubectl kustomize mesh >/dev/null && kubectl kustomize observability/logging >/dev/null
+      - name: Go vet, unit, envtest and MCP smoke tests
+        run: bash scripts/test-go.sh test-reports
+        env: {IN_CI: "1", ENVTEST_DIR: /tmp/envtest}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: go-test-reports, path: test-reports}
+
+  kind:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+        with: {cluster_name: ci, node_image: "kindest/node:v1.35.8"}
+      - name: Build and load the operator and workload images
+        run: |
+          docker build -q --build-arg PKG=./operator/cmd/manager -t tenant-operator:ci .
+          docker build -q --build-arg PKG=./tools/tenant-app -t tenant-app:ci .
+          kind load docker-image tenant-operator:ci tenant-app:ci --name ci
+      - name: Install the operator chart
+        run: |
+          helm install tenant-operator charts/tenant-operator -n tenant-system --create-namespace --wait \
+            --set image.repository=tenant-operator --set image.tag=ci --set image.pullPolicy=Never \
+            --set defaultTenantImage=tenant-app:ci
+      - name: Tenant lifecycle on kind (apply, Ready, idempotent reconcile, finalizer)
+        run: bash tests/integration/tenant-lifecycle.sh ci-tenant
+      - name: Operator logs
+        if: always()
+        run: kubectl -n tenant-system logs deploy/tenant-operator --tail=100

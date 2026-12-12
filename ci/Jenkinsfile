@@ -1,0 +1,25 @@
+// Same checks as .github/workflows/ci.yml, run in a Jenkins container.
+// The repo is mounted at /repo; Docker builds talk to the host Docker through the socket.
+pipeline {
+  agent any
+  options { timeout(time: 30, unit: 'MINUTES') }
+  environment { REPO = '/repo' }
+  stages {
+    stage('Go vet and unit tests') {
+      steps { sh 'docker build --target test --build-arg PKG=./operator/cmd/manager --label project=go-k8s-operator-platform -t gkop/ci-test:jenkins "$REPO"' }
+    }
+    stage('Helm lint') {
+      steps { sh 'helm lint "$REPO/charts/tenant-operator" "$REPO/charts/platform-api" "$REPO/gitops/apps"' }
+    }
+    stage('Build images') {
+      steps {
+        sh '''
+          for spec in tenant-operator:./operator/cmd/manager platform-api:./api/cmd/api platform-mcp:./mcp/cmd/mcp tenant-app:./tools/tenant-app; do
+            name=${spec%%:*}; pkg=${spec#*:}
+            docker build -q --label project=go-k8s-operator-platform --build-arg PKG=$pkg -t gkop/$name:jenkins "$REPO"
+          done
+        '''
+      }
+    }
+  }
+}

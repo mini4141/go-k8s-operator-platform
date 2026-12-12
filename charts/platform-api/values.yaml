@@ -1,0 +1,23 @@
+api:
+  image: {repository: localhost:5001/platform-api, tag: "0.1.0", pullPolicy: IfNotPresent}
+  # The canary runs the same image with API_VERSION=canary; Istio splits traffic (mesh/).
+  canary: true
+mcp:
+  image: {repository: localhost:5001/platform-mcp, tag: "0.1.0", pullPolicy: IfNotPresent}
+aws:
+  region: ap-southeast-2
+  exportBucket: tenant-exports
+  # Local S3 stand-in. Empty in the cloud, where the bucket is real S3.
+  s3Endpoint: ""
+  # IAM role for the API service account (IRSA). Empty locally.
+  irsaRoleArn: ""
+  # Dummy keys for the local stand-in only. Empty in the cloud (IRSA gives credentials).
+  localAccessKey: ""
+resources:
+  requests: {cpu: 10m, memory: 24Mi}
+  limits: {cpu: 200m, memory: 96Mi}
+sidecar:
+  sidecar.istio.io/proxyCPU: 10m
+  sidecar.istio.io/proxyMemory: 40Mi
+  sidecar.istio.io/proxyCPULimit: 200m
+  sidecar.istio.io/proxyMemoryLimit: 128Mi

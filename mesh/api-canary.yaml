@@ -1,0 +1,27 @@
+# One canary route: 80 percent of in-mesh calls to the API go to stable, 20 percent to canary.
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: platform-api
+  namespace: platform
+spec:
+  host: platform-api.platform.svc.cluster.local
+  trafficPolicy:
+    tls: {mode: ISTIO_MUTUAL}
+  subsets:
+    - {name: stable, labels: {version: stable}}
+    - {name: canary, labels: {version: canary}}
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: platform-api
+  namespace: platform
+spec:
+  hosts: [platform-api.platform.svc.cluster.local]
+  http:
+    - route:
+        - destination: {host: platform-api.platform.svc.cluster.local, subset: stable}
+          weight: 80
+        - destination: {host: platform-api.platform.svc.cluster.local, subset: canary}
+          weight: 20

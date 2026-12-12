@@ -1,0 +1,9 @@
+image:
+  repository: localhost:5001/tenant-operator
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+# Image every tenant workload uses unless the Tenant sets spec.image.
+defaultTenantImage: localhost:5001/tenant-app:0.1.0
+resources:
+  requests: {cpu: 20m, memory: 48Mi}
+  limits: {cpu: 300m, memory: 192Mi}

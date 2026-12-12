@@ -1,0 +1,82 @@
+{{- $sync := dict "automated" (dict "prune" true "selfHeal" true) "retry" (dict "limit" 10 "backoff" (dict "duration" "10s" "factor" 2 "maxDuration" "2m")) -}}
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tenant-operator
+  namespace: argocd
+  annotations: {argocd.argoproj.io/sync-wave: "0"}
+spec:
+  project: default
+  source:
+    repoURL: {{ .Values.repoURL }}
+    targetRevision: {{ .Values.revision }}
+    path: charts/tenant-operator
+    helm:
+      valuesObject:
+        image: {repository: "{{ .Values.imageRegistry }}/tenant-operator", tag: {{ .Values.imageTag | quote }}}
+        defaultTenantImage: "{{ .Values.imageRegistry }}/tenant-app:{{ .Values.imageTag }}"
+  destination: {server: https://kubernetes.default.svc, namespace: tenant-system}
+  syncPolicy:
+    {{- toYaml $sync | nindent 4 }}
+    syncOptions: [CreateNamespace=true, ServerSideApply=true]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform-api
+  namespace: argocd
+  annotations: {argocd.argoproj.io/sync-wave: "1"}
+spec:
+  project: default
+  source:
+    repoURL: {{ .Values.repoURL }}
+    targetRevision: {{ .Values.revision }}
+    path: charts/platform-api
+    helm:
+      valuesObject:
+        api:
+          image: {repository: "{{ .Values.imageRegistry }}/platform-api", tag: {{ .Values.imageTag | quote }}}
+        mcp:
+          image: {repository: "{{ .Values.imageRegistry }}/platform-mcp", tag: {{ .Values.imageTag | quote }}}
+        aws: {{- toYaml .Values.aws | nindent 10 }}
+  destination: {server: https://kubernetes.default.svc, namespace: platform}
+  syncPolicy:
+    {{- toYaml $sync | nindent 4 }}
+    syncOptions: [CreateNamespace=true]
+    managedNamespaceMetadata:
+      labels:
+        istio-injection: enabled
+        platform.example.dev/role: platform
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mesh
+  namespace: argocd
+  annotations: {argocd.argoproj.io/sync-wave: "1"}
+spec:
+  project: default
+  source:
+    repoURL: {{ .Values.repoURL }}
+    targetRevision: {{ .Values.revision }}
+    path: mesh
+  destination: {server: https://kubernetes.default.svc}
+  syncPolicy:
+    {{- toYaml $sync | nindent 4 }}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tenants
+  namespace: argocd
+  annotations: {argocd.argoproj.io/sync-wave: "2"}
+spec:
+  project: default
+  source:
+    repoURL: {{ .Values.repoURL }}
+    targetRevision: {{ .Values.revision }}
+    path: gitops/tenants
+    directory: {include: "*.yaml"}
+  destination: {server: https://kubernetes.default.svc}
+  syncPolicy:
+    {{- toYaml $sync | nindent 4 }}
