@@ -1,35 +1,55 @@
-0bb317f chore: remove tenant team-alpha
+79a0903 chore: remove tenant team-alpha
  gitops/tenants/team-alpha.yaml | 8 --------
  1 file changed, 8 deletions(-)
 tenant.platform.example.dev/team-alpha condition met
 namespace tenant-team-alpha deleted
 NAME        TEAM       PHASE   NAMESPACE          AGE
-demo        platform   Ready   tenant-demo        58m
-team-beta   search     Ready   tenant-team-beta   3m13s
+demo        platform   Ready   tenant-demo        66m
+team-beta   search     Ready   tenant-team-beta   3m23s
 
 # operator log for team-alpha (create, idempotent re-reconciles, finalizer)
-2026-12-12T17:21:25Z finalizer added {'namespace': '', 'name': 'team-alpha'}
-2026-12-12T17:21:25Z object reconciled {'namespace': '', 'name': 'tenant-team-alpha', 'kind': 'Namespace', 'operation': 'created'}
-2026-12-12T17:21:25Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-quota', 'kind': 'ResourceQuota', 'operation': 'created'}
-2026-12-12T17:21:25Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-isolation', 'kind': 'NetworkPolicy', 'operation': 'created'}
-2026-12-12T17:21:25Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Deployment', 'operation': 'created'}
-2026-12-12T17:21:25Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Service', 'operation': 'created'}
-2026-12-12T17:21:25Z object reconciled {'namespace': '', 'name': 'tenant-team-alpha', 'kind': 'Namespace', 'operation': 'updated'}
-2026-12-12T17:21:25Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Deployment', 'operation': 'updated'}
-2026-12-12T17:21:25Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Service', 'operation': 'updated'}
-2026-12-12T17:21:25Z object reconciled {'namespace': '', 'name': 'tenant-team-alpha', 'kind': 'Namespace', 'operation': 'updated'}
-2026-12-12T17:21:25Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Deployment', 'operation': 'updated'}
-2026-12-12T17:21:25Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Service', 'operation': 'updated'}
-2026-12-12T17:21:30Z object reconciled {'namespace': '', 'name': 'tenant-team-alpha', 'kind': 'Namespace', 'operation': 'updated'}
-2026-12-12T17:21:30Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Deployment', 'operation': 'updated'}
-2026-12-12T17:21:30Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Service', 'operation': 'updated'}
-2026-12-12T17:21:31Z object reconciled {'namespace': '', 'name': 'tenant-team-alpha', 'kind': 'Namespace', 'operation': 'updated'}
-2026-12-12T17:21:31Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Deployment', 'operation': 'updated'}
-2026-12-12T17:21:31Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Service', 'operation': 'updated'}
-2026-12-12T17:21:31Z tenant ready {'namespace': 'tenant-team-alpha', 'name': 'team-alpha'}
-2026-12-12T17:21:31Z object reconciled {'namespace': '', 'name': 'tenant-team-alpha', 'kind': 'Namespace', 'operation': 'updated'}
-2026-12-12T17:21:31Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Deployment', 'operation': 'updated'}
-2026-12-12T17:21:31Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Service', 'operation': 'updated'}
-2026-12-12T17:24:41Z finalizer: namespace deletion requested {'namespace': 'tenant-team-alpha', 'name': 'team-alpha'}
-2026-12-12T17:24:41Z finalizer removed, tenant released {'namespace': '', 'name': 'team-alpha'}
-2026-12-12T17:24:41Z finalizer: namespace deletion requested {'namespace': 'tenant-team-alpha', 'name': 'team-alpha'}
+2026-12-12T17:29:37Z finalizer added {'namespace': '', 'name': 'team-alpha'}
+2026-12-12T17:29:37Z object reconciled {'namespace': '', 'name': 'tenant-team-alpha', 'kind': 'Namespace', 'operation': 'created'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-quota', 'kind': 'ResourceQuota', 'operation': 'created'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-isolation', 'kind': 'NetworkPolicy', 'operation': 'created'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Deployment', 'operation': 'created'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Service', 'operation': 'created'}
+2026-12-12T17:29:37Z object reconciled {'namespace': '', 'name': 'tenant-team-alpha', 'kind': 'Namespace', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-quota', 'kind': 'ResourceQuota', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-isolation', 'kind': 'NetworkPolicy', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Deployment', 'operation': 'updated'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Service', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': '', 'name': 'tenant-team-alpha', 'kind': 'Namespace', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-quota', 'kind': 'ResourceQuota', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-isolation', 'kind': 'NetworkPolicy', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Deployment', 'operation': 'updated'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Service', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': '', 'name': 'tenant-team-alpha', 'kind': 'Namespace', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-quota', 'kind': 'ResourceQuota', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-isolation', 'kind': 'NetworkPolicy', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Deployment', 'operation': 'updated'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Service', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': '', 'name': 'tenant-team-alpha', 'kind': 'Namespace', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-quota', 'kind': 'ResourceQuota', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-isolation', 'kind': 'NetworkPolicy', 'operation': 'unchanged'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Deployment', 'operation': 'updated'}
+2026-12-12T17:29:37Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Service', 'operation': 'unchanged'}
+2026-12-12T17:29:42Z object reconciled {'namespace': '', 'name': 'tenant-team-alpha', 'kind': 'Namespace', 'operation': 'unchanged'}
+2026-12-12T17:29:42Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-quota', 'kind': 'ResourceQuota', 'operation': 'unchanged'}
+2026-12-12T17:29:42Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-isolation', 'kind': 'NetworkPolicy', 'operation': 'unchanged'}
+2026-12-12T17:29:42Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Deployment', 'operation': 'updated'}
+2026-12-12T17:29:42Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Service', 'operation': 'unchanged'}
+2026-12-12T17:29:45Z object reconciled {'namespace': '', 'name': 'tenant-team-alpha', 'kind': 'Namespace', 'operation': 'unchanged'}
+2026-12-12T17:29:45Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-quota', 'kind': 'ResourceQuota', 'operation': 'unchanged'}
+2026-12-12T17:29:45Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-isolation', 'kind': 'NetworkPolicy', 'operation': 'unchanged'}
+2026-12-12T17:29:45Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Deployment', 'operation': 'updated'}
+2026-12-12T17:29:45Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Service', 'operation': 'unchanged'}
+2026-12-12T17:29:45Z tenant ready {'namespace': 'tenant-team-alpha', 'name': 'team-alpha'}
+2026-12-12T17:29:46Z object reconciled {'namespace': '', 'name': 'tenant-team-alpha', 'kind': 'Namespace', 'operation': 'unchanged'}
+2026-12-12T17:29:46Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-quota', 'kind': 'ResourceQuota', 'operation': 'unchanged'}
+2026-12-12T17:29:46Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'tenant-isolation', 'kind': 'NetworkPolicy', 'operation': 'unchanged'}
+2026-12-12T17:29:46Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Deployment', 'operation': 'updated'}
+2026-12-12T17:29:46Z object reconciled {'namespace': 'tenant-team-alpha', 'name': 'app', 'kind': 'Service', 'operation': 'unchanged'}
+2026-12-12T17:33:06Z finalizer: namespace deletion requested {'namespace': 'tenant-team-alpha', 'name': 'team-alpha'}
+2026-12-12T17:33:06Z finalizer removed, tenant released {'namespace': '', 'name': 'team-alpha'}
+2026-12-12T17:33:06Z finalizer: namespace deletion requested {'namespace': 'tenant-team-alpha', 'name': 'team-alpha'}

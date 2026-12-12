@@ -1,34 +1,34 @@
-# 2026-12-12T17:21:20Z commit gitops/tenants/team-alpha.yaml to the in-cluster Git repo
-a16d67a feat: add tenant team-alpha
+# 2026-12-12T17:29:31Z commit gitops/tenants/team-alpha.yaml to the in-cluster Git repo
+ee5cd77 feat: add tenant team-alpha
  gitops/tenants/team-alpha.yaml | 8 ++++++++
  1 file changed, 8 insertions(+)
 
 # ArgoCD picks up the commit (no kubectl apply)
-tenants app: sync=Synced health=Healthy revision=a16d67a82afe00c9fe66a650a7cb068893bf29c1
+tenants app: sync=Synced health=Healthy revision=ee5cd7789f8c813a10d3b33d9b970d976725cb2d
   synced resource: Tenant/team-alpha Synced
 tenant.platform.example.dev/team-alpha condition met
 
 NAME         TEAM       PHASE   NAMESPACE           AGE
-demo         platform   Ready   tenant-demo         54m
-team-alpha   payments   Ready   tenant-team-alpha   6s
+demo         platform   Ready   tenant-demo         63m
+team-alpha   payments   Ready   tenant-team-alpha   9s
 
 # objects created by the operator
 NAME                STATUS   AGE   LABELS
-tenant-team-alpha   Active   6s    app.kubernetes.io/managed-by=tenant-operator,istio-injection=enabled,kubernetes.io/metadata.name=tenant-team-alpha,platform.example.dev/team=payments,platform.example.dev/tenant=team-alpha
+tenant-team-alpha   Active   9s    app.kubernetes.io/managed-by=tenant-operator,istio-injection=enabled,kubernetes.io/metadata.name=tenant-team-alpha,platform.example.dev/team=payments,platform.example.dev/tenant=team-alpha
 NAME                         REQUEST                                                           LIMIT   AGE
-resourcequota/tenant-quota   pods: 1/10, requests.cpu: 30m/500m, requests.memory: 56Mi/512Mi           7s
+resourcequota/tenant-quota   pods: 1/10, requests.cpu: 30m/500m, requests.memory: 56Mi/512Mi           9s
 
 NAME                                               POD-SELECTOR   AGE
-networkpolicy.networking.k8s.io/tenant-isolation   <none>         7s
+networkpolicy.networking.k8s.io/tenant-isolation   <none>         9s
 
 NAME                  READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/app   1/1     1            1           7s
+deployment.apps/app   1/1     1            1           9s
 
-NAME          TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
-service/app   ClusterIP   10.96.93.192   <none>        80/TCP    7s
+NAME          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE
+service/app   ClusterIP   10.96.37.17   <none>        80/TCP    9s
 
 NAME                       READY   STATUS    RESTARTS   AGE
-pod/app-757f85c96c-5nhfx   2/2     Running   0          7s
+pod/app-6dcbb68f86-q9zcd   2/2     Running   0          9s
 
 # all ArgoCD applications
 NAME              SYNC STATUS   HEALTH STATUS

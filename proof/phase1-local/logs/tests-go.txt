@@ -1,0 +1,32 @@
+EMPTY api/cmd/api
+EMPTY mcp/cmd/mcp
+EMPTY operator/api/v1alpha1
+EMPTY operator/cmd/manager
+PASS mcp/server.TestToolSmoke (0.01s)
+PASS mcp/server
+PASS api/server.TestCreateListExport (0.13s)
+PASS api/server
+EMPTY tools/gitserver
+EMPTY tools/tenant-app
+PASS operator/internal/resources.TestSpecToObjects (0.00s)
+PASS operator/internal/resources.TestBadQuantity (0.00s)
+PASS operator/internal/resources
+PASS operator/controllers.TestReconcileCreatesAndDeletes (7.22s)
+PASS operator/controllers
+
+DONE 5 tests in 12.225s
+--- envtest reconciler test (verbose)
+=== RUN   TestReconcileCreatesAndDeletes
+    tenant_controller_test.go:72: ok: namespace created
+    tenant_controller_test.go:72: ok: quota created
+    tenant_controller_test.go:72: ok: networkpolicy created
+    tenant_controller_test.go:72: ok: deployment created
+    tenant_controller_test.go:82: ok: tenant Ready
+    tenant_controller_test.go:90: ok: tenant gone after finalizer
+    tenant_controller_test.go:93: ok: namespace deletion requested
+--- PASS: TestReconcileCreatesAndDeletes (8.21s)
+ok  	github.com/mini4141/go-k8s-operator-platform/operator/controllers	8.241s
+--- MCP tool smoke test (verbose)
+=== RUN   TestToolSmoke
+--- PASS: TestToolSmoke (0.01s)
+ok  	github.com/mini4141/go-k8s-operator-platform/mcp/server	0.018s

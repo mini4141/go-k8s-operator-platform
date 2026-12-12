@@ -84,6 +84,13 @@ func TestReconcileCreatesAndDeletes(t *testing.T) {
 		return c.Get(ctx, client.ObjectKeyFromObject(tn), &got) == nil && got.Status.Phase == platformv1.PhaseReady
 	})
 
+	// Idempotent: the reconciles that led to Ready did not rewrite the workload spec.
+	_ = c.Get(ctx, keys["deployment"], &dep)
+	if dep.Generation != 1 {
+		t.Fatalf("deployment spec rewritten by reconcile: generation %d", dep.Generation)
+	}
+	t.Logf("ok: deployment generation still 1 after repeated reconciles")
+
 	if err := c.Delete(ctx, tn); err != nil {
 		t.Fatal(err)
 	}

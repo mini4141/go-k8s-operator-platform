@@ -3,6 +3,9 @@ package controllers
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"time"
 
 	"github.com/prometheus/client_golang/prometheus"
@@ -23,6 +26,15 @@ import (
 
 // Finalizer makes sure the tenant namespace goes away with the Tenant.
 const Finalizer = "platform.example.dev/cleanup"
+
+// TemplateHashAnnotation records the hash of the desired pod template on the Deployment.
+const TemplateHashAnnotation = "platform.example.dev/template-hash"
+
+func templateHash(t corev1.PodTemplateSpec) string {
+	b, _ := json.Marshal(t)
+	sum := sha256.Sum256(b)
+	return hex.EncodeToString(sum[:8])
+}
 
 var (
 	tenantsTotal = prometheus.NewGaugeVec(prometheus.GaugeOpts{
@@ -119,8 +131,14 @@ func (r *TenantReconciler) reconcile(ctx context.Context, req ctrl.Request) (ctr
 			if d.Spec.Selector == nil {
 				d.Spec.Selector = want.Spec.Selector
 			}
-			if !same(want.Spec.Template, d.Spec.Template) {
+			// The API server fills many pod defaults, so compare a hash of what we asked for.
+			hash := templateHash(want.Spec.Template)
+			if d.Annotations[TemplateHashAnnotation] != hash {
 				d.Spec.Template = want.Spec.Template
+				if d.Annotations == nil {
+					d.Annotations = map[string]string{}
+				}
+				d.Annotations[TemplateHashAnnotation] = hash
 			}
 		}},
 		{resources.Service(&t), func(o client.Object) {
