@@ -9,6 +9,7 @@ import (
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	networkingv1 "k8s.io/api/networking/v1"
+	"k8s.io/apimachinery/pkg/api/equality"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -82,24 +83,54 @@ func (r *TenantReconciler) reconcile(ctx context.Context, req ctrl.Request) (ctr
 	if err != nil {
 		return ctrl.Result{}, r.setStatus(ctx, &t, platformv1.PhaseFailed, err.Error())
 	}
+	// Each mutate function only writes what differs from the desired state, ignoring fields the
+	// API server defaults, so a reconcile of an unchanged tenant is a no-op ("unchanged" in the log).
+	same := equality.Semantic.DeepDerivative
 	desired := []struct {
 		obj    client.Object
 		mutate func(client.Object)
 	}{
-		{resources.Namespace(&t), func(o client.Object) { o.SetLabels(resources.Namespace(&t).Labels) }},
-		{quota, func(o client.Object) { o.(*corev1.ResourceQuota).Spec = quota.Spec }},
+		{resources.Namespace(&t), func(o client.Object) {
+			labels := o.GetLabels()
+			if labels == nil {
+				labels = map[string]string{}
+			}
+			for k, v := range resources.Namespace(&t).Labels {
+				labels[k] = v
+			}
+			o.SetLabels(labels)
+		}},
+		{quota, func(o client.Object) {
+			if q := o.(*corev1.ResourceQuota); !same(quota.Spec, q.Spec) {
+				q.Spec = quota.Spec
+			}
+		}},
 		{resources.NetworkPolicy(&t), func(o client.Object) {
-			o.(*networkingv1.NetworkPolicy).Spec = resources.NetworkPolicy(&t).Spec
+			if np, want := o.(*networkingv1.NetworkPolicy), resources.NetworkPolicy(&t).Spec; !same(want, np.Spec) {
+				np.Spec = want
+			}
 		}},
 		{resources.Deployment(&t, r.DefaultImage), func(o client.Object) {
 			want := resources.Deployment(&t, r.DefaultImage)
 			d := o.(*appsv1.Deployment)
-			d.Spec.Replicas, d.Spec.Selector, d.Spec.Template = want.Spec.Replicas, want.Spec.Selector, want.Spec.Template
+			if !same(want.Spec.Replicas, d.Spec.Replicas) {
+				d.Spec.Replicas = want.Spec.Replicas
+			}
+			if d.Spec.Selector == nil {
+				d.Spec.Selector = want.Spec.Selector
+			}
+			if !same(want.Spec.Template, d.Spec.Template) {
+				d.Spec.Template = want.Spec.Template
+			}
 		}},
 		{resources.Service(&t), func(o client.Object) {
-			s := o.(*corev1.Service)
-			want := resources.Service(&t)
-			s.Spec.Selector, s.Spec.Ports = want.Spec.Selector, want.Spec.Ports
+			s, want := o.(*corev1.Service), resources.Service(&t)
+			if !same(want.Spec.Selector, s.Spec.Selector) {
+				s.Spec.Selector = want.Spec.Selector
+			}
+			if !same(want.Spec.Ports, s.Spec.Ports) {
+				s.Spec.Ports = want.Spec.Ports
+			}
 		}},
 	}
 	for _, d := range desired {
@@ -111,9 +142,10 @@ func (r *TenantReconciler) reconcile(ctx context.Context, req ctrl.Request) (ctr
 		if err != nil {
 			return ctrl.Result{}, err
 		}
-		if op != controllerutil.OperationResultNone {
-			logger.Info("object reconciled", "kind", kindOf(obj), "name", obj.GetName(), "namespace", obj.GetNamespace(), "operation", op)
+		if op == controllerutil.OperationResultNone {
+			op = "unchanged"
 		}
+		logger.Info("object reconciled", "kind", kindOf(obj), "name", obj.GetName(), "namespace", obj.GetNamespace(), "operation", op)
 	}
 
 	var dep appsv1.Deployment

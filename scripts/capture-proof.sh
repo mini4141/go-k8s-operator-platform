@@ -85,4 +85,8 @@ for l in sys.stdin:
 } 2>&1 | redact | tee "$P/logs/${PREFIX}reconcile.txt"
 sleep 20
 bash scripts/playwright.sh "$ROOT/$P/screenshots" "[{\"url\":\"$G\",\"out\":\"${PREFIX}02b-grafana-after-delete.png\",\"wait\":9000}]"
+if [ "$PHASE" = phase1-local ]; then   # the coverage matrix names these logs
+  cp -f "$P/tests/go-test.txt" "$P/logs/tests-go.txt" 2>/dev/null || true
+  cp -f "$P/tests/helm-lint.txt" "$P/logs/helm-lint.txt" 2>/dev/null || true
+fi
 echo "proof captured in $P"

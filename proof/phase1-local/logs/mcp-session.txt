@@ -1,4 +1,4 @@
-# agent session against http://localhost:18090/mcp (2026-12-12T17:12:36Z)
+# agent session against http://localhost:18090/mcp (2026-12-12T17:21:33Z)
 >>> {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"agent.sh","version":"1"}}}
 <<< {"jsonrpc":"2.0","id":1,"result":{"capabilities":{"tools":{}},"protocolVersion":"2025-06-18","serverInfo":{"name":"tenant-platform-mcp","version":"0.1.0"}}}
 >>> {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
@@ -11,13 +11,12 @@
 ## agent polls tenant_status until Ready
 tenant_status: phase=Pending
 tenant_status: phase=Pending
-tenant_status: phase=Pending
 tenant_status: phase=Ready
-<<< {"jsonrpc":"2.0","id":7,"result":{"content":[{"text":"{\"name\":\"team-beta\",\"team\":\"search\",\"cpu\":\"250m\",\"memory\":\"256Mi\",\"phase\":\"Ready\",\"namespace\":\"tenant-team-beta\",\"message\":\"namespace, quota, network policy and workload in place\"}\n(api version: stable)","type":"text"}],"isError":false}}
+<<< {"jsonrpc":"2.0","id":6,"result":{"content":[{"text":"{\"name\":\"team-beta\",\"team\":\"search\",\"cpu\":\"250m\",\"memory\":\"256Mi\",\"phase\":\"Ready\",\"namespace\":\"tenant-team-beta\",\"message\":\"namespace, quota, network policy and workload in place\"}\n(api version: canary)","type":"text"}],"isError":false}}
 
 ## agent lists all tenants
->>> {"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"list_tenants","arguments":{}}}
-<<< {"jsonrpc":"2.0","id":8,"result":{"content":[{"text":"[{\"name\":\"demo\",\"team\":\"platform\",\"cpu\":\"250m\",\"memory\":\"256Mi\",\"phase\":\"Ready\",\"namespace\":\"tenant-demo\",\"message\":\"namespace, quota, network policy and workload in place\"},{\"name\":\"team-alpha\",\"team\":\"payments\",\"cpu\":\"500m\",\"memory\":\"512Mi\",\"phase\":\"Ready\",\"namespace\":\"tenant-team-alpha\",\"message\":\"namespace, quota, network policy and workload in place\"},{\"name\":\"team-beta\",\"team\":\"search\",\"cpu\":\"250m\",\"memory\":\"256Mi\",\"phase\":\"Ready\",\"namespace\":\"tenant-team-beta\",\"message\":\"namespace, quota, network policy and workload in place\"}]\n(api version: stable)","type":"text"}],"isError":false}}
+>>> {"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"list_tenants","arguments":{}}}
+<<< {"jsonrpc":"2.0","id":7,"result":{"content":[{"text":"[{\"name\":\"demo\",\"team\":\"platform\",\"cpu\":\"250m\",\"memory\":\"256Mi\",\"phase\":\"Ready\",\"namespace\":\"tenant-demo\",\"message\":\"namespace, quota, network policy and workload in place\"},{\"name\":\"team-alpha\",\"team\":\"payments\",\"cpu\":\"500m\",\"memory\":\"512Mi\",\"phase\":\"Ready\",\"namespace\":\"tenant-team-alpha\",\"message\":\"namespace, quota, network policy and workload in place\"},{\"name\":\"team-beta\",\"team\":\"search\",\"cpu\":\"250m\",\"memory\":\"256Mi\",\"phase\":\"Ready\",\"namespace\":\"tenant-team-beta\",\"message\":\"namespace, quota, network policy and workload in place\"}]\n(api version: stable)","type":"text"}],"isError":false}}
 
 ## tool result as the agent reads it
 [{"name":"demo","team":"platform","cpu":"250m","memory":"256Mi","phase":"Ready","namespace":"tenant-demo","message":"namespace, quota, network policy and workload in place"},{"name":"team-alpha","team":"payments","cpu":"500m","memory":"512Mi","phase":"Ready","namespace":"tenant-team-alpha","message":"namespace, quota, network policy and workload in place"},{"name":"team-beta","team":"search","cpu":"250m","memory":"256Mi","phase":"Ready","namespace":"tenant-team-beta","message":"namespace, quota, network policy and workload in place"}]
