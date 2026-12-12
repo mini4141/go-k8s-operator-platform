@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: helm/kind-action@v1
-        with: {cluster_name: ci, node_image: "kindest/node:v1.35.8"}
+        with: {version: v0.33.0, cluster_name: ci, node_image: "kindest/node:v1.35.8"}
       - name: Build and load the operator and workload images
         run: |
           docker build -q --build-arg PKG=./operator/cmd/manager -t tenant-operator:ci .

@@ -14,7 +14,7 @@ fi
 H=http://host.docker.internal
 trap 'bash scripts/pf.sh stop' EXIT
 bash scripts/pf.sh start
-api() { kubectl -n platform exec deploy/platform-mcp -c istio-proxy -- curl -s "$@"; }
+api() { kubectl -n platform exec deploy/mesh-client -c curl -- curl -s "$@"; }
 
 echo "== 1. GitOps: commit a Tenant to the gitops path, ArgoCD syncs it, the operator builds it"
 {

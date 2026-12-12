@@ -1,0 +1,30 @@
+{{- if .Values.meshClient.enabled }}
+# A curl pod inside the mesh, for scripts and demos: its calls go through its sidecar
+# (mTLS and the canary route apply), unlike curl run from an istio-proxy container.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mesh-client
+  namespace: {{ .Release.Namespace }}
+  labels: {{- include "platform-api.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: mesh-client}
+  template:
+    metadata:
+      labels: {app: mesh-client}
+      annotations:
+        {{- toYaml .Values.sidecar | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: curl
+          image: {{ .Values.meshClient.image }}
+          command: [sleep, infinity]
+          resources:
+            requests: {cpu: 5m, memory: 8Mi}
+            limits: {cpu: 100m, memory: 32Mi}
+          securityContext: {runAsNonRoot: true, runAsUser: 100, allowPrivilegeEscalation: false}
+{{- end }}

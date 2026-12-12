@@ -21,3 +21,6 @@ sidecar:
   sidecar.istio.io/proxyMemory: 40Mi
   sidecar.istio.io/proxyCPULimit: 200m
   sidecar.istio.io/proxyMemoryLimit: 128Mi
+meshClient:
+  enabled: true
+  image: curlimages/curl:8.24.0

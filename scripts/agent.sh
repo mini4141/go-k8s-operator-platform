@@ -18,7 +18,7 @@ text() { python -c "import json,sys; r=json.loads(sys.argv[1])['result']; print(
 
 echo "# agent session against $MCP_URL ($(date -u +%FT%TZ))"
 rpc initialize '{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"agent.sh","version":"1"}}'
-curl -sf -o /dev/null -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","method":"notifications/initialized"}' "$MCP_URL"
+curl -sf -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","method":"notifications/initialized"}' "$MCP_URL" >/dev/null
 rpc tools/list '{}'
 echo; echo "## agent decides to create a tenant for team $TEAM"
 rpc tools/call "{\"name\":\"create_tenant\",\"arguments\":{\"name\":\"$NAME\",\"team\":\"$TEAM\",\"cpu\":\"250m\",\"memory\":\"256Mi\"}}"

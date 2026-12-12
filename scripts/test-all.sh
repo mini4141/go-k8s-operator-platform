@@ -20,7 +20,9 @@ layer static-checks sh -c 'for f in scripts/*.sh tests/integration/*.sh; do bash
 
 if kubectl get crd tenants.platform.example.dev >/dev/null 2>&1; then
   layer kind-integration bash tests/integration/tenant-lifecycle.sh it-local
+  bash scripts/pf.sh start
   layer mcp-agent bash scripts/agent.sh it-agent qa
+  bash scripts/pf.sh stop
   kubectl delete tenant it-agent --wait=true >/dev/null 2>&1 || true
 else
   echo "SKIP kind layers: no local platform (run scripts/dev-up.sh)"; status=1

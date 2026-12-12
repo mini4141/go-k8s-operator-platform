@@ -19,10 +19,11 @@ fi
 # Copy the tracked and untracked-but-not-ignored files of this repo, keep the clone's tenants.
 git ls-files -co --exclude-standard | grep -v '^gitops/tenants/' | grep -v '^proof/' | tar -cf - -T - | tar -xf - -C "$CLONE"
 mkdir -p "$CLONE/gitops/tenants"; cp -n gitops/tenants/README.md "$CLONE/gitops/tenants/" 2>/dev/null || true
+SRC_SHA="$(git rev-parse --short HEAD)"
 cd "$CLONE"
 git add -A
 if ! git diff --cached --quiet; then
-  git -c user.name=platform-bot -c user.email=platform-bot@example.invalid commit -qm "sync platform from $(git -C "$ROOT" rev-parse --short HEAD)"
+  git -c user.name=platform-bot -c user.email=platform-bot@example.invalid commit -qm "sync platform from $SRC_SHA"
 fi
 git push -q origin main
 log "gitops repo at $(git rev-parse --short HEAD) (in-cluster git server)"

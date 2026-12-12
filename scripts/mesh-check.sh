@@ -11,9 +11,9 @@ kubectl get peerauthentication -A
 echo
 echo "== 1. API (in the mesh) calls the tenant workload: the request arrives over mutual TLS"
 echo "   The workload echoes X-Forwarded-Client-Cert, which the receiving sidecar only sets for mTLS peers."
-out="$(kubectl -n platform exec deploy/platform-mcp -c istio-proxy -- curl -s "http://platform-api.platform.svc.cluster.local/tenants/$TENANT/ping")"
+out="$(kubectl -n platform exec deploy/mesh-client -c curl -- curl -s "http://platform-api.platform.svc.cluster.local/tenants/$TENANT/ping")"
 echo "$out" | python -m json.tool
-echo "$out" | grep -q '"mtls": true' || { echo "FAIL: no mTLS identity seen"; fail=1; }
+echo "$out" | grep -qE '"mtls": ?true' || { echo "FAIL: no mTLS identity seen"; fail=1; }
 echo "$out" | grep -q 'spiffe://cluster.local/ns/platform/sa/platform-api' || { echo "FAIL: peer is not the API identity"; fail=1; }
 
 echo
@@ -28,9 +28,9 @@ else
 fi
 
 echo
-echo "== 3. Canary route: 50 calls from the MCP pod's sidecar to the API, counted by X-Api-Version"
+echo "== 3. Canary route: 50 calls from the in-mesh client pod to the API, counted by X-Api-Version"
 kubectl get virtualservice,destinationrule -n platform
-kubectl -n platform exec deploy/platform-mcp -c istio-proxy -- sh -c \
+kubectl -n platform exec deploy/mesh-client -c curl -- sh -c \
   'for i in $(seq 1 50); do curl -s -o /dev/null -D - http://platform-api.platform.svc.cluster.local/healthz | grep -i "^x-api-version"; done' |
   tr -d '\r' | awk '{print $2}' | sort | uniq -c | tee .local/canary-count.txt
 canary="$(awk '$2=="canary"{print $1}' .local/canary-count.txt)"

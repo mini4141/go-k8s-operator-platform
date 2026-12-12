@@ -1,0 +1,10 @@
+==> Linting charts/tenant-operator
+[INFO] Chart.yaml: icon is recommended
+
+==> Linting charts/platform-api
+[INFO] Chart.yaml: icon is recommended
+
+==> Linting gitops/apps
+[INFO] Chart.yaml: icon is recommended
+
+3 chart(s) linted, 0 chart(s) failed
