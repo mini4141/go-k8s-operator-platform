@@ -6,7 +6,7 @@ P=proof/phase1-local
 mkdir -p "$P/logs" "$P/screenshots"
 docker build -q --label "$LABEL" -t gkop/jenkins:2.580.3 ci/jenkins >/dev/null
 docker rm -f gkop-jenkins >/dev/null 2>&1 || true
-docker run -d --name gkop-jenkins --label "$LABEL" -p 18081:8080 \
+docker run -d --name gkop-jenkins --label "$LABEL" -p 18081:8080 --group-add 0 \
   -v /var/run/docker.sock:/var/run/docker.sock -v "$(winpath "$ROOT"):/repo:ro" gkop/jenkins:2.580.3 >/dev/null
 trap 'docker rm -f gkop-jenkins >/dev/null 2>&1 || true' EXIT
 wait_for "jenkins" 150 curl -sf http://localhost:18081/login

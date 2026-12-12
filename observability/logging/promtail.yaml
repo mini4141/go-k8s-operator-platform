@@ -35,6 +35,10 @@ spec:
         - name: promtail
           image: grafana/promtail:3.6.11
           args: [-config.file=/etc/promtail/promtail-config.yaml]
+          env:
+            # Promtail only discovers pods whose spec.nodeName equals HOSTNAME.
+            - name: HOSTNAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
           resources:
             requests: {cpu: 10m, memory: 48Mi}
             limits: {memory: 160Mi}

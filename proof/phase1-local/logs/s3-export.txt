@@ -1,0 +1,17 @@
+# POST /tenants/team-alpha/export (the API writes a snapshot to the export bucket)
+{"exported":"s3://tenant-exports/tenants/team-alpha.json"}
+
+# read it back from the S3 stand-in
+{
+  "exportedAt": "2026-12-12T17:13:17Z",
+  "exportedBy": "canary",
+  "tenant": {
+    "name": "team-alpha",
+    "team": "payments",
+    "cpu": "500m",
+    "memory": "512Mi",
+    "phase": "Ready",
+    "namespace": "tenant-team-alpha",
+    "message": "namespace, quota, network policy and workload in place"
+  }
+}

@@ -1,0 +1,68 @@
+{
+    "status": "success",
+    "data": {
+        "resultType": "vector",
+        "result": [
+            {
+                "metric": {
+                    "__name__": "tenants_total",
+                    "app_kubernetes_io_instance": "tenant-operator",
+                    "app_kubernetes_io_name": "tenant-operator",
+                    "app_kubernetes_io_version": "0.1.0",
+                    "helm_sh_chart": "tenant-operator-0.1.0",
+                    "instance": "10.244.0.33:8080",
+                    "job": "kubernetes-pods",
+                    "namespace": "tenant-system",
+                    "node": "gkop-control-plane",
+                    "phase": "Failed",
+                    "pod": "tenant-operator-dd64c4ff9-rn2pq",
+                    "pod_template_hash": "dd64c4ff9"
+                },
+                "value": [
+                    1797095644.029,
+                    "0"
+                ]
+            },
+            {
+                "metric": {
+                    "__name__": "tenants_total",
+                    "app_kubernetes_io_instance": "tenant-operator",
+                    "app_kubernetes_io_name": "tenant-operator",
+                    "app_kubernetes_io_version": "0.1.0",
+                    "helm_sh_chart": "tenant-operator-0.1.0",
+                    "instance": "10.244.0.33:8080",
+                    "job": "kubernetes-pods",
+                    "namespace": "tenant-system",
+                    "node": "gkop-control-plane",
+                    "phase": "Pending",
+                    "pod": "tenant-operator-dd64c4ff9-rn2pq",
+                    "pod_template_hash": "dd64c4ff9"
+                },
+                "value": [
+                    1797095644.029,
+                    "0"
+                ]
+            },
+            {
+                "metric": {
+                    "__name__": "tenants_total",
+                    "app_kubernetes_io_instance": "tenant-operator",
+                    "app_kubernetes_io_name": "tenant-operator",
+                    "app_kubernetes_io_version": "0.1.0",
+                    "helm_sh_chart": "tenant-operator-0.1.0",
+                    "instance": "10.244.0.33:8080",
+                    "job": "kubernetes-pods",
+                    "namespace": "tenant-system",
+                    "node": "gkop-control-plane",
+                    "phase": "Ready",
+                    "pod": "tenant-operator-dd64c4ff9-rn2pq",
+                    "pod_template_hash": "dd64c4ff9"
+                },
+                "value": [
+                    1797095644.029,
+                    "3"
+                ]
+            }
+        ]
+    }
+}

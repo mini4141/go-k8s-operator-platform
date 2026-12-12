@@ -2,6 +2,14 @@
 
 Cloud window: not started.
 
+## Disk baseline (2026-12-12, before Phase 0)
+
+- Free on C: 42 GB. Docker WSL disk `docker_data.vhdx` 7.96 GB.
+- `docker system df`: images 3 (2.842 GB), containers 3 (running), local volumes 10 (489 MB), build cache 0.
+- Containers: roblox-trend-analytics-postgres-1, casebook-embeddings, casebook-vector-db. Networks: bridge, host, none, kind, casebook_default, roblox-trend-analytics_default. No kind clusters.
+- Caches: go-build 392 MB, Go module cache 3.9 GB, `.terraform.d` 2.6 GB, npm cache 2.0 GB. This project keeps its own caches in labelled Docker volumes and `.local/`.
+- Terraform plugin cache before this project: aws 5.100.0 and 6.74.0, random 3.9.1, no tls. This project added aws 6.75.0 and tls 4.4.2 (removed at cleanup).
+
 ## Coverage matrix (SPECS.md section 2)
 - [ ] Go for infrastructure software: `operator/`, `api/` -> `logs/tests-go.txt`
 - [ ] Kubernetes operators and CRDs: `operator/controllers` -> `logs/reconcile.txt`

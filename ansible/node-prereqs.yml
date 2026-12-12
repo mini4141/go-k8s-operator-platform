@@ -34,6 +34,12 @@
       changed_when: false
       failed_when: containerd.stdout != "active"
 
+    - name: Platform config directory
+      ansible.builtin.file:
+        path: /etc/platform
+        state: directory
+        mode: "0755"
+
     - name: Platform marker with the prerequisite version
       ansible.builtin.copy:
         dest: /etc/platform/node-prereqs

@@ -78,5 +78,6 @@ spec:
     path: gitops/tenants
     directory: {include: "*.yaml"}
   destination: {server: https://kubernetes.default.svc}
+  # allowEmpty: removing the last tenant file from Git must still prune it.
   syncPolicy:
-    {{- toYaml $sync | nindent 4 }}
+    {{- toYaml (merge (dict "automated" (dict "allowEmpty" true)) $sync) | nindent 4 }}

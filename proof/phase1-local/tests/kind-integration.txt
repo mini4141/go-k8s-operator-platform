@@ -3,7 +3,7 @@
 tenant.platform.example.dev/it-local created
 tenant.platform.example.dev/it-local condition met
 NAME       TEAM          PHASE   NAMESPACE         AGE
-it-local   integration   Ready   tenant-it-local   8s
+it-local   integration   Ready   tenant-it-local   7s
 
 == objects the operator created in tenant-it-local
 NAME              STATUS   AGE   LABELS
@@ -18,7 +18,7 @@ NAME                  READY   UP-TO-DATE   AVAILABLE   AGE
 deployment.apps/app   1/1     1            1           9s
 
 NAME          TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
-service/app   ClusterIP   10.96.122.155   <none>        80/TCP    9s
+service/app   ClusterIP   10.96.226.138   <none>        80/TCP    9s
 Resource         Used  Hard
 --------         ----  ----
 pods             1     10
@@ -28,7 +28,7 @@ requests.memory  56Mi  256Mi
 == idempotency: delete the quota, the operator recreates it
 resourcequota "tenant-quota" deleted from tenant-it-local namespace
 NAME           REQUEST                                                           LIMIT   AGE
-tenant-quota   pods: 1/10, requests.cpu: 30m/300m, requests.memory: 56Mi/256Mi           2s
+tenant-quota   pods: 1/10, requests.cpu: 30m/300m, requests.memory: 56Mi/256Mi           0s
 ["platform.example.dev/cleanup"]
 
 == delete the Tenant: the finalizer removes the namespace

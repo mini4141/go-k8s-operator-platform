@@ -1,0 +1,71 @@
+### run 1
+/usr/local/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+
+PLAY [Node prerequisites] ******************************************************
+
+TASK [Python for Ansible modules (the node image ships without it)] ************
+ok: [gkop-control-plane]
+
+TASK [Gather facts] ************************************************************
+ok: [gkop-control-plane]
+
+TASK [Kernel settings file for pod networking] *********************************
+ok: [gkop-control-plane]
+
+TASK [Registry mirror so the node pulls the platform images from the local registry] ***
+ok: [gkop-control-plane]
+
+TASK [Container runtime is running] ********************************************
+ok: [gkop-control-plane]
+
+TASK [Platform config directory] ***********************************************
+changed: [gkop-control-plane]
+
+TASK [Platform marker with the prerequisite version] ***************************
+changed: [gkop-control-plane]
+
+TASK [Report] ******************************************************************
+ok: [gkop-control-plane] => {
+    "msg": "gkop-control-plane: containerd active, os Debian 13.6"
+}
+
+PLAY RECAP *********************************************************************
+gkop-control-plane         : ok=8    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+### run 2 (idempotency: expect changed=0)
+/usr/local/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+
+PLAY [Node prerequisites] ******************************************************
+
+TASK [Python for Ansible modules (the node image ships without it)] ************
+ok: [gkop-control-plane]
+
+TASK [Gather facts] ************************************************************
+ok: [gkop-control-plane]
+
+TASK [Kernel settings file for pod networking] *********************************
+ok: [gkop-control-plane]
+
+TASK [Registry mirror so the node pulls the platform images from the local registry] ***
+ok: [gkop-control-plane]
+
+TASK [Container runtime is running] ********************************************
+ok: [gkop-control-plane]
+
+TASK [Platform config directory] ***********************************************
+ok: [gkop-control-plane]
+
+TASK [Platform marker with the prerequisite version] ***************************
+ok: [gkop-control-plane]
+
+TASK [Report] ******************************************************************
+ok: [gkop-control-plane] => {
+    "msg": "gkop-control-plane: containerd active, os Debian 13.6"
+}
+
+PLAY RECAP *********************************************************************
+gkop-control-plane         : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

@@ -46,14 +46,22 @@ type TenantReconciler struct {
 // +kubebuilder:rbac:groups=networking.k8s.io,resources=networkpolicies,verbs=get;list;watch;create;update;patch;delete
 
 // Reconcile is idempotent: every object is created or brought back to the desired state.
-func (r *TenantReconciler) Reconcile(ctx context.Context, req ctrl.Request) (res ctrl.Result, err error) {
+// A write conflict (the Tenant changed since it was read) is not an error: it is retried shortly.
+func (r *TenantReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
+	res, err := r.reconcile(ctx, req)
+	if apierrors.IsConflict(err) {
+		log.FromContext(ctx).V(1).Info("conflict, requeue", "tenant", req.Name)
+		res, err = ctrl.Result{RequeueAfter: 500 * time.Millisecond}, nil
+	}
+	if err != nil {
+		reconcileErrors.Inc()
+	}
+	r.updateGauge(ctx)
+	return res, err
+}
+
+func (r *TenantReconciler) reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
 	logger := log.FromContext(ctx).WithValues("tenant", req.Name)
-	defer func() {
-		if err != nil {
-			reconcileErrors.Inc()
-		}
-		r.updateGauge(ctx)
-	}()
 
 	var t platformv1.Tenant
 	if err := r.Get(ctx, req.NamespacedName, &t); err != nil {

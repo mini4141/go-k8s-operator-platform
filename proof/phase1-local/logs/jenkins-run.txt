@@ -1,0 +1,132 @@
+Started
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/platform-ci
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 30 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Go vet and unit tests)
+[Pipeline] sh
++ docker build --target test --build-arg PKG=./operator/cmd/manager --label project=go-k8s-operator-platform -t gkop/ci-test:jenkins /repo
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.25kB 0.1s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27.5-alpine3.24
+#2 DONE 2.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 88B 0.1s done
+#3 DONE 0.4s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM docker.io/library/golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868
+#5 resolve docker.io/library/golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868
+#5 resolve docker.io/library/golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 0.2s done
+#5 DONE 0.3s
+
+#4 [internal] load build context
+#4 transferring context: 165.09kB 1.0s done
+#4 DONE 1.5s
+
+#6 [build 2/6] WORKDIR /src
+#6 CACHED
+
+#7 [build 3/6] COPY go.mod go.sum ./
+#7 DONE 4.9s
+
+#8 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#8 DONE 1.4s
+
+#9 [build 5/6] COPY . .
+#9 DONE 0.7s
+
+#10 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/app "./operator/cmd/manager"
+#10 DONE 10.4s
+
+#11 [test 1/1] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     go vet ./... && go test ./...
+#11 281.5 ?   	github.com/mini4141/go-k8s-operator-platform/api/cmd/api	[no test files]
+#11 281.9 ok  	github.com/mini4141/go-k8s-operator-platform/api/server	0.363s
+#11 281.9 ?   	github.com/mini4141/go-k8s-operator-platform/mcp/cmd/mcp	[no test files]
+#11 281.9 ok  	github.com/mini4141/go-k8s-operator-platform/mcp/server	0.069s
+#11 281.9 ?   	github.com/mini4141/go-k8s-operator-platform/operator/api/v1alpha1	[no test files]
+#11 281.9 ?   	github.com/mini4141/go-k8s-operator-platform/operator/cmd/manager	[no test files]
+#11 281.9 ok  	github.com/mini4141/go-k8s-operator-platform/operator/controllers	0.056s
+#11 281.9 ok  	github.com/mini4141/go-k8s-operator-platform/operator/internal/resources	0.012s
+#11 281.9 ?   	github.com/mini4141/go-k8s-operator-platform/tools/gitserver	[no test files]
+#11 281.9 ?   	github.com/mini4141/go-k8s-operator-platform/tools/tenant-app	[no test files]
+#11 DONE 282.2s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 4.1s done
+#12 exporting manifest sha256:befe758db4b1c9b6df16e846753aa5be7ec1ea3ae9de1018f960bdcf8c3bd803 0.1s done
+#12 exporting config sha256:054f460e4a2ee03d643daa44d7a7de39512915bbca5fd5aa971837a48a4b24bb 0.1s done
+#12 exporting attestation manifest sha256:9ca6ea4e8bcd6c5d732f22a4e3b0e77323ffdfcdac971ec0e5a0d42f69de1c03 0.1s done
+#12 exporting manifest list sha256:4fc21d36e66e4411280cbb6515a99ab9ed72ccf3a3634626680a7047d7ac2257
+#12 exporting manifest list sha256:4fc21d36e66e4411280cbb6515a99ab9ed72ccf3a3634626680a7047d7ac2257 0.1s done
+#12 naming to docker.io/gkop/ci-test:jenkins 0.0s done
+#12 unpacking to docker.io/gkop/ci-test:jenkins
+#12 unpacking to docker.io/gkop/ci-test:jenkins 0.8s done
+#12 DONE 5.3s
+WARNING: current commit information was not captured by the build: failed to read current commit information with git rev-parse --is-inside-work-tree
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Helm lint)
+[Pipeline] sh
++ helm lint /repo/charts/tenant-operator /repo/charts/platform-api /repo/gitops/apps
+==> Linting /repo/charts/tenant-operator
+[INFO] Chart.yaml: icon is recommended
+
+==> Linting /repo/charts/platform-api
+[INFO] Chart.yaml: icon is recommended
+
+==> Linting /repo/gitops/apps
+[INFO] Chart.yaml: icon is recommended
+
+3 chart(s) linted, 0 chart(s) failed
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build images)
+[Pipeline] sh
++ name=tenant-operator
++ pkg=./operator/cmd/manager
++ docker build -q --label project=go-k8s-operator-platform --build-arg PKG=./operator/cmd/manager -t gkop/tenant-operator:jenkins /repo
+WARNING: current commit information was not captured by the build: failed to read current commit information with git rev-parse --is-inside-work-tree
+sha256:00af358ae5d98d87ae79cb4bccbd24243f9ece99374d5fac1fb6e37613a1b4e5
++ name=platform-api
++ pkg=./api/cmd/api
++ docker build -q --label project=go-k8s-operator-platform --build-arg PKG=./api/cmd/api -t gkop/platform-api:jenkins /repo
+WARNING: current commit information was not captured by the build: failed to read current commit information with git rev-parse --is-inside-work-tree
+sha256:29b1a2de5d8838c9ae0dd8165015feef56d87964445a18bfe37aabeb90ffefbd
++ name=platform-mcp
++ pkg=./mcp/cmd/mcp
++ docker build -q --label project=go-k8s-operator-platform --build-arg PKG=./mcp/cmd/mcp -t gkop/platform-mcp:jenkins /repo
+WARNING: current commit information was not captured by the build: failed to read current commit information with git rev-parse --is-inside-work-tree
+sha256:048daff29457975b9de72196e2719bfbe930c867e18b6ee53a76df23c0192e4c
++ name=tenant-app
++ pkg=./tools/tenant-app
++ docker build -q --label project=go-k8s-operator-platform --build-arg PKG=./tools/tenant-app -t gkop/tenant-app:jenkins /repo
+WARNING: current commit information was not captured by the build: failed to read current commit information with git rev-parse --is-inside-work-tree
+sha256:150f3cade1827020a1fb8c0e794783f98518feb30080b0001a7bd3beec553278
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
