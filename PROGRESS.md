@@ -11,26 +11,27 @@ Cloud window: not started.
 - Terraform plugin cache before this project: aws 5.100.0 and 6.74.0, random 3.9.1, no tls. This project added aws 6.75.0 and tls 4.4.2 (removed at cleanup).
 
 ## Coverage matrix (SPECS.md section 2)
-- [ ] Go for infrastructure software: `operator/`, `api/` -> `logs/tests-go.txt`
-- [ ] Kubernetes operators and CRDs: `operator/controllers` -> `logs/reconcile.txt`
-- [ ] Helm charts: `charts/` -> `logs/helm-lint.txt`
-- [ ] GitOps with ArgoCD: `gitops/` -> `screenshots/01-argocd.png`
-- [ ] Service mesh (Istio): `mesh/` -> `logs/istio-mtls.txt`
+- [x] Go for infrastructure software: `operator/`, `api/` -> `logs/tests-go.txt`
+- [x] Kubernetes operators and CRDs: `operator/controllers` -> `logs/reconcile.txt`
+- [x] Helm charts: `charts/` -> `logs/helm-lint.txt`
+- [x] GitOps with ArgoCD: `gitops/` -> `screenshots/01-argocd.png`
+- [x] Service mesh (Istio): `mesh/` -> `logs/istio-mtls.txt`
 - [ ] Terraform and AWS (EKS, ECR): `infra/` -> `phase2-cloud/resources.txt`
-- [ ] Ansible configuration: `ansible/` -> `logs/ansible-apply.txt`
-- [ ] Jenkins pipeline: `ci/Jenkinsfile` -> `screenshots/03-ci.png`
-- [ ] Prometheus, Grafana, Loki: `observability/` -> `screenshots/02-grafana.png`
-- [ ] AI agent tooling with MCP: `mcp/` -> `logs/mcp-session.txt`
-- [ ] CI/CD: `.github/workflows` -> `screenshots/03-ci.png`
+- [x] Ansible configuration: `ansible/` -> `logs/ansible-apply.txt`
+- [x] Jenkins pipeline: `ci/Jenkinsfile` -> `screenshots/03-ci.png`
+- [x] Prometheus, Grafana, Loki: `observability/` -> `screenshots/02-grafana.png`
+- [x] AI agent tooling with MCP: `mcp/` -> `logs/mcp-session.txt`
+- [x] CI/CD: `.github/workflows` -> `screenshots/03-ci.png`
 
 ## Phase 0: scaffold
-- [ ] Layout, README, PROGRESS, DECISIONS, .gitignore, .gitattributes, .env.example, CI workflow
+- [x] Layout, README, PROGRESS, DECISIONS, .gitignore, .gitattributes, .env.example, CI workflow
 
 ## Phase 1: local (SPECS.md section 9)
-- [ ] `tests/`: Go, envtest and kind reports
-- [ ] `logs/`: reconcile and finalizer, MCP session, Istio mTLS, Ansible run
-- [ ] `screenshots/01-argocd.png`, `02-grafana.png`, `03-ci.png`
-- [ ] `scripts/test-all.sh` green, CI green on `main`
+Done 2026-12-12 at d7f4544: test-all green (Go, envtest, Helm, kind lifecycle, MCP agent), CI green (test and kind jobs), Jenkins green, Ansible idempotent, demo captured by `scripts/capture-proof.sh phase1-local`.
+- [x] `tests/`: Go, envtest and kind reports
+- [x] `logs/`: reconcile and finalizer, MCP session, Istio mTLS, Ansible run
+- [x] `screenshots/01-argocd.png`, `02-grafana.png`, `03-ci.png`
+- [x] `scripts/test-all.sh` green, CI green on `main`
 
 ## Phase 2: cloud (SPECS.md section 10)
 - [ ] `screenshots/01-cloud-argocd.png`, `02-cloud-grafana.png`

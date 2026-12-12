@@ -9,16 +9,16 @@ it-local   integration   Ready   tenant-it-local   7s
 NAME              STATUS   AGE   LABELS
 tenant-it-local   Active   7s    app.kubernetes.io/managed-by=tenant-operator,istio-injection=enabled,kubernetes.io/metadata.name=tenant-it-local,platform.example.dev/team=integration,platform.example.dev/tenant=it-local
 NAME                         REQUEST                                                           LIMIT   AGE
-resourcequota/tenant-quota   pods: 1/10, requests.cpu: 30m/300m, requests.memory: 56Mi/256Mi           8s
+resourcequota/tenant-quota   pods: 1/10, requests.cpu: 30m/300m, requests.memory: 56Mi/256Mi           7s
 
 NAME                                               POD-SELECTOR   AGE
-networkpolicy.networking.k8s.io/tenant-isolation   <none>         8s
+networkpolicy.networking.k8s.io/tenant-isolation   <none>         7s
 
 NAME                  READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/app   1/1     1            1           8s
+deployment.apps/app   1/1     1            1           7s
 
 NAME          TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
-service/app   ClusterIP   10.96.239.192   <none>        80/TCP    8s
+service/app   ClusterIP   10.96.228.197   <none>        80/TCP    7s
 Resource         Used  Hard
 --------         ----  ----
 pods             1     10
@@ -28,7 +28,7 @@ requests.memory  56Mi  256Mi
 == idempotency: delete the quota, the operator recreates it
 resourcequota "tenant-quota" deleted from tenant-it-local namespace
 NAME           REQUEST                                                           LIMIT   AGE
-tenant-quota   pods: 1/10, requests.cpu: 30m/300m, requests.memory: 56Mi/256Mi           1s
+tenant-quota   pods: 1/10, requests.cpu: 30m/300m, requests.memory: 56Mi/256Mi           0s
 ["platform.example.dev/cleanup"]
 
 == delete the Tenant: the finalizer removes the namespace

@@ -1,4 +1,4 @@
-# agent session against http://localhost:18090/mcp (2026-12-12T17:29:16Z)
+# agent session against http://localhost:18090/mcp (2026-12-12T17:38:47Z)
 >>> {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"agent.sh","version":"1"}}}
 <<< {"jsonrpc":"2.0","id":1,"result":{"capabilities":{"tools":{}},"protocolVersion":"2025-06-18","serverInfo":{"name":"tenant-platform-mcp","version":"0.1.0"}}}
 >>> {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
@@ -6,7 +6,7 @@
 
 ## agent decides to create a tenant for team qa
 >>> {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"create_tenant","arguments":{"name":"it-agent","team":"qa","cpu":"250m","memory":"256Mi"}}}
-<<< {"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"{\"name\":\"it-agent\",\"team\":\"qa\",\"cpu\":\"250m\",\"memory\":\"256Mi\"}\n(api version: canary)","type":"text"}],"isError":false}}
+<<< {"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"{\"name\":\"it-agent\",\"team\":\"qa\",\"cpu\":\"250m\",\"memory\":\"256Mi\"}\n(api version: stable)","type":"text"}],"isError":false}}
 
 ## agent polls tenant_status until Ready
 tenant_status: phase=Pending

@@ -1,56 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites tests="5" failures="0" errors="0" time="12.224752">
-	<testsuite tests="0" failures="0" time="0.000000" name="github.com/mini4141/go-k8s-operator-platform/api/cmd/api" timestamp="2026-12-12T17:28:28Z">
+<testsuites tests="5" failures="0" errors="0" time="15.513566">
+	<testsuite tests="0" failures="0" time="0.000000" name="github.com/mini4141/go-k8s-operator-platform/api/cmd/api" timestamp="2026-12-12T17:37:55Z">
 		<properties>
 			<property name="go.version" value="go1.27.5 linux/amd64"></property>
 		</properties>
 	</testsuite>
-	<testsuite tests="1" failures="0" time="0.206000" name="github.com/mini4141/go-k8s-operator-platform/api/server" timestamp="2026-12-12T17:28:32Z">
+	<testsuite tests="1" failures="0" time="0.588000" name="github.com/mini4141/go-k8s-operator-platform/api/server" timestamp="2026-12-12T17:38:01Z">
 		<properties>
 			<property name="go.version" value="go1.27.5 linux/amd64"></property>
 		</properties>
-		<testcase classname="github.com/mini4141/go-k8s-operator-platform/api/server" name="TestCreateListExport" time="0.130000"></testcase>
+		<testcase classname="github.com/mini4141/go-k8s-operator-platform/api/server" name="TestCreateListExport" time="0.460000"></testcase>
 	</testsuite>
-	<testsuite tests="0" failures="0" time="0.000000" name="github.com/mini4141/go-k8s-operator-platform/mcp/cmd/mcp" timestamp="2026-12-12T17:28:32Z">
-		<properties>
-			<property name="go.version" value="go1.27.5 linux/amd64"></property>
-		</properties>
-	</testsuite>
-	<testsuite tests="1" failures="0" time="0.025000" name="github.com/mini4141/go-k8s-operator-platform/mcp/server" timestamp="2026-12-12T17:28:32Z">
-		<properties>
-			<property name="go.version" value="go1.27.5 linux/amd64"></property>
-		</properties>
-		<testcase classname="github.com/mini4141/go-k8s-operator-platform/mcp/server" name="TestToolSmoke" time="0.010000"></testcase>
-	</testsuite>
-	<testsuite tests="0" failures="0" time="0.000000" name="github.com/mini4141/go-k8s-operator-platform/operator/api/v1alpha1" timestamp="2026-12-12T17:28:32Z">
+	<testsuite tests="0" failures="0" time="0.000000" name="github.com/mini4141/go-k8s-operator-platform/mcp/cmd/mcp" timestamp="2026-12-12T17:38:01Z">
 		<properties>
 			<property name="go.version" value="go1.27.5 linux/amd64"></property>
 		</properties>
 	</testsuite>
-	<testsuite tests="0" failures="0" time="0.000000" name="github.com/mini4141/go-k8s-operator-platform/operator/cmd/manager" timestamp="2026-12-12T17:28:32Z">
+	<testsuite tests="1" failures="0" time="0.088000" name="github.com/mini4141/go-k8s-operator-platform/mcp/server" timestamp="2026-12-12T17:38:01Z">
+		<properties>
+			<property name="go.version" value="go1.27.5 linux/amd64"></property>
+		</properties>
+		<testcase classname="github.com/mini4141/go-k8s-operator-platform/mcp/server" name="TestToolSmoke" time="0.050000"></testcase>
+	</testsuite>
+	<testsuite tests="0" failures="0" time="0.000000" name="github.com/mini4141/go-k8s-operator-platform/operator/api/v1alpha1" timestamp="2026-12-12T17:38:01Z">
 		<properties>
 			<property name="go.version" value="go1.27.5 linux/amd64"></property>
 		</properties>
 	</testsuite>
-	<testsuite tests="1" failures="0" time="7.293000" name="github.com/mini4141/go-k8s-operator-platform/operator/controllers" timestamp="2026-12-12T17:28:33Z">
+	<testsuite tests="0" failures="0" time="0.000000" name="github.com/mini4141/go-k8s-operator-platform/operator/cmd/manager" timestamp="2026-12-12T17:38:01Z">
 		<properties>
 			<property name="go.version" value="go1.27.5 linux/amd64"></property>
 		</properties>
-		<testcase classname="github.com/mini4141/go-k8s-operator-platform/operator/controllers" name="TestReconcileCreatesAndDeletes" time="7.220000"></testcase>
 	</testsuite>
-	<testsuite tests="2" failures="0" time="0.022000" name="github.com/mini4141/go-k8s-operator-platform/operator/internal/resources" timestamp="2026-12-12T17:28:33Z">
+	<testsuite tests="1" failures="0" time="8.855000" name="github.com/mini4141/go-k8s-operator-platform/operator/controllers" timestamp="2026-12-12T17:38:02Z">
+		<properties>
+			<property name="go.version" value="go1.27.5 linux/amd64"></property>
+		</properties>
+		<testcase classname="github.com/mini4141/go-k8s-operator-platform/operator/controllers" name="TestReconcileCreatesAndDeletes" time="8.790000"></testcase>
+	</testsuite>
+	<testsuite tests="2" failures="0" time="0.015000" name="github.com/mini4141/go-k8s-operator-platform/operator/internal/resources" timestamp="2026-12-12T17:38:02Z">
 		<properties>
 			<property name="go.version" value="go1.27.5 linux/amd64"></property>
 		</properties>
 		<testcase classname="github.com/mini4141/go-k8s-operator-platform/operator/internal/resources" name="TestSpecToObjects" time="0.000000"></testcase>
 		<testcase classname="github.com/mini4141/go-k8s-operator-platform/operator/internal/resources" name="TestBadQuantity" time="0.000000"></testcase>
 	</testsuite>
-	<testsuite tests="0" failures="0" time="0.000000" name="github.com/mini4141/go-k8s-operator-platform/tools/gitserver" timestamp="2026-12-12T17:28:33Z">
+	<testsuite tests="0" failures="0" time="0.000000" name="github.com/mini4141/go-k8s-operator-platform/tools/gitserver" timestamp="2026-12-12T17:38:02Z">
 		<properties>
 			<property name="go.version" value="go1.27.5 linux/amd64"></property>
 		</properties>
 	</testsuite>
-	<testsuite tests="0" failures="0" time="0.000000" name="github.com/mini4141/go-k8s-operator-platform/tools/tenant-app" timestamp="2026-12-12T17:28:33Z">
+	<testsuite tests="0" failures="0" time="0.000000" name="github.com/mini4141/go-k8s-operator-platform/tools/tenant-app" timestamp="2026-12-12T17:38:02Z">
 		<properties>
 			<property name="go.version" value="go1.27.5 linux/amd64"></property>
 		</properties>

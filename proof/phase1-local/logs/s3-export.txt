@@ -3,7 +3,7 @@
 
 # read it back from the S3 stand-in
 {
-  "exportedAt": "2026-12-12T17:30:30Z",
+  "exportedAt": "2026-12-12T17:40:04Z",
   "exportedBy": "stable",
   "tenant": {
     "name": "team-alpha",
