@@ -1,0 +1,50 @@
+# 2026-12-12T18:56:56Z EKS: node, tenants, platform pods
+NAME                                             STATUS   ROLES    AGE   VERSION                INTERNAL-IP   EXTERNAL-IP      OS-IMAGE                        KERNEL-VERSION                     CONTAINER-RUNTIME
+ip-10-50-14-97.ap-southeast-2.compute.internal   Ready    <none>   26m   v1.35.11-eks-ea69a9e   10.50.14.97   15.135.243.250   Amazon Linux 2023.12.20261209   6.12.120-145.218.amzn2023.x86_64   containerd://2.3.7+unknown
+ip-10-50-14-97.ap-southeast-2.compute.internal: allocatable pods=40 cpu=1930m memory=7274996Ki
+
+NAME        TEAM       PHASE   NAMESPACE          AGE
+demo        platform   Ready   tenant-demo        19m
+team-beta   search     Ready   tenant-team-beta   8m42s
+
+NAME               STATUS   AGE     LABELS
+tenant-demo        Active   19m     app.kubernetes.io/managed-by=tenant-operator,istio-injection=enabled,kubernetes.io/metadata.name=tenant-demo,platform.example.dev/team=platform,platform.example.dev/tenant=demo
+tenant-team-beta   Active   8m44s   app.kubernetes.io/managed-by=tenant-operator,istio-injection=enabled,kubernetes.io/metadata.name=tenant-team-beta,platform.example.dev/team=search,platform.example.dev/tenant=team-beta
+
+NAME              SYNC STATUS   HEALTH STATUS
+mesh              Synced        Healthy
+platform          Synced        Healthy
+platform-api      Synced        Healthy
+tenant-operator   Synced        Healthy
+tenants           Synced        Healthy
+
+NAMESPACE          NAME                                                READY   STATUS    RESTARTS   AGE     IP            NODE                                             NOMINATED NODE   READINESS GATES
+argocd             argocd-application-controller-0                     1/1     Running   0          20m     10.50.4.124   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+argocd             argocd-applicationset-controller-5d585b455c-fk5cz   1/1     Running   0          20m     10.50.4.123   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+argocd             argocd-redis-7b9bd57c6f-pfzxx                       1/1     Running   0          20m     10.50.4.121   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+argocd             argocd-repo-server-555f5546c6-hxglb                 1/1     Running   0          20m     10.50.15.48   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+argocd             argocd-server-5fbb56bf84-ngttj                      1/1     Running   0          20m     10.50.4.122   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+gitops             gitserver-568bcd6669-wcpqj                          1/1     Running   0          21m     10.50.4.119   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+istio-system       istiod-6fbc784bc6-lp242                             1/1     Running   0          22m     10.50.4.113   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+monitoring         grafana-694ccfc78b-x2csw                            1/1     Running   0          12m     10.50.1.240   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+monitoring         loki-5c4ff8cc9f-8fwqt                               1/1     Running   0          21m     10.50.4.117   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+monitoring         prometheus-server-584f7c6588-pd649                  2/2     Running   0          22m     10.50.4.112   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+monitoring         promtail-qsphj                                      1/1     Running   0          21m     10.50.4.118   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+platform           mesh-client-784d74f59b-r642p                        2/2     Running   0          19m     10.50.4.126   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+platform           platform-api-6b6548f746-zw8qz                       2/2     Running   0          10m     10.50.4.116   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+platform           platform-api-canary-bb6b4c848-lzlxg                 2/2     Running   0          10m     10.50.15.51   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+platform           platform-mcp-587b859fb9-klg8g                       2/2     Running   0          19m     10.50.4.125   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+tenant-demo        app-69cdc4c58d-hmkpm                                2/2     Running   0          19m     10.50.15.50   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+tenant-system      tenant-operator-66c5444db5-tzshv                    1/1     Running   0          19m     10.50.4.120   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+tenant-team-beta   app-7b46c77675-56nmv                                2/2     Running   0          8m49s   10.50.15.49   ip-10-50-14-97.ap-southeast-2.compute.internal   <none>           <none>
+
+# images come from ECR
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/go-k8s-operator-platform/gitserver:45771a7
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/go-k8s-operator-platform/platform-api:45771a7
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/go-k8s-operator-platform/platform-mcp:45771a7
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/go-k8s-operator-platform/tenant-app:45771a7
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/go-k8s-operator-platform/tenant-operator:45771a7
+602401143452.dkr.ecr.ap-southeast-2.amazonaws.com/amazon-k8s-cni:v1.23.3-eksbuild.2
+602401143452.dkr.ecr.ap-southeast-2.amazonaws.com/eks/coredns:v1.13.2-eksbuild.82
+602401143452.dkr.ecr.ap-southeast-2.amazonaws.com/eks/kube-proxy:v1.35.3-eksbuild.75
+ecr-public.aws.com/docker/library/redis:8.6.4-alpine

@@ -1,0 +1,74 @@
+{
+    "status": "success",
+    "data": {
+        "resultType": "vector",
+        "result": [
+            {
+                "metric": {
+                    "__name__": "tenants_total",
+                    "app_kubernetes_io_instance": "tenant-operator",
+                    "app_kubernetes_io_name": "tenant-operator",
+                    "app_kubernetes_io_version": "0.1.0",
+                    "helm_sh_chart": "tenant-operator-0.1.0",
+                    "instance": "10.50.4.120:8080",
+                    "job": "kubernetes-pods",
+                    "namespace": "tenant-system",
+                    "node": "ip-10-50-14-97.ap-southeast-2.compute.internal",
+                    "phase": "Failed",
+                    "pod": "tenant-operator-66c5444db5-tzshv",
+                    "pod_template_hash": "66c5444db5",
+                    "topology_kubernetes_io_region": "ap-southeast-2",
+                    "topology_kubernetes_io_zone": "ap-southeast-2a"
+                },
+                "value": [
+                    1797101525.243,
+                    "0"
+                ]
+            },
+            {
+                "metric": {
+                    "__name__": "tenants_total",
+                    "app_kubernetes_io_instance": "tenant-operator",
+                    "app_kubernetes_io_name": "tenant-operator",
+                    "app_kubernetes_io_version": "0.1.0",
+                    "helm_sh_chart": "tenant-operator-0.1.0",
+                    "instance": "10.50.4.120:8080",
+                    "job": "kubernetes-pods",
+                    "namespace": "tenant-system",
+                    "node": "ip-10-50-14-97.ap-southeast-2.compute.internal",
+                    "phase": "Pending",
+                    "pod": "tenant-operator-66c5444db5-tzshv",
+                    "pod_template_hash": "66c5444db5",
+                    "topology_kubernetes_io_region": "ap-southeast-2",
+                    "topology_kubernetes_io_zone": "ap-southeast-2a"
+                },
+                "value": [
+                    1797101525.243,
+                    "0"
+                ]
+            },
+            {
+                "metric": {
+                    "__name__": "tenants_total",
+                    "app_kubernetes_io_instance": "tenant-operator",
+                    "app_kubernetes_io_name": "tenant-operator",
+                    "app_kubernetes_io_version": "0.1.0",
+                    "helm_sh_chart": "tenant-operator-0.1.0",
+                    "instance": "10.50.4.120:8080",
+                    "job": "kubernetes-pods",
+                    "namespace": "tenant-system",
+                    "node": "ip-10-50-14-97.ap-southeast-2.compute.internal",
+                    "phase": "Ready",
+                    "pod": "tenant-operator-66c5444db5-tzshv",
+                    "pod_template_hash": "66c5444db5",
+                    "topology_kubernetes_io_region": "ap-southeast-2",
+                    "topology_kubernetes_io_zone": "ap-southeast-2a"
+                },
+                "value": [
+                    1797101525.243,
+                    "3"
+                ]
+            }
+        ]
+    }
+}

@@ -58,7 +58,7 @@ resource "aws_iam_role_policy_attachment" "node" {
   policy_arn = each.value
 }
 
-# AL2023 node config merged by EKS: 40 pods (prefix delegation gives the IPs; t3.medium alone allows 17).
+# AL2023 node config merged by EKS: 40 pods (prefix delegation gives the IPs; a 2 vCPU node alone allows 17 to 29).
 # Not 110: kubelet reserves 11 MiB of memory per allowed pod.
 resource "aws_launch_template" "node" {
   name_prefix = "${var.project}-node-"

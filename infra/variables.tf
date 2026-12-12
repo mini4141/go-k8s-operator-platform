@@ -20,7 +20,7 @@ variable "cluster_version" {
 }
 variable "node_instance_type" {
   type    = string
-  default = "t3.medium"
+  default = "m7i-flex.large"
 }
 variable "images" {
   description = "ECR repositories, one per image"

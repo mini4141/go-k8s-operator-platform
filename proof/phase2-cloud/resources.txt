@@ -1,0 +1,98 @@
+# 2026-12-12T18:56:18Z resources created by Terraform (infra/), region ap-southeast-2
+data.aws_availability_zones.available
+data.tls_certificate.oidc
+aws_ecr_repository.images["gitserver"]
+aws_ecr_repository.images["platform-api"]
+aws_ecr_repository.images["platform-mcp"]
+aws_ecr_repository.images["tenant-app"]
+aws_ecr_repository.images["tenant-operator"]
+aws_eks_addon.after_nodes["coredns"]
+aws_eks_addon.after_nodes["kube-proxy"]
+aws_eks_addon.vpc_cni
+aws_eks_cluster.main
+aws_eks_node_group.main
+aws_iam_openid_connect_provider.eks
+aws_iam_role.api
+aws_iam_role.cluster
+aws_iam_role.node
+aws_iam_role_policy.api_exports
+aws_iam_role_policy_attachment.cluster
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]
+aws_internet_gateway.main
+aws_launch_template.node
+aws_route_table.public
+aws_route_table_association.public[0]
+aws_route_table_association.public[1]
+aws_s3_bucket.exports
+aws_s3_bucket_public_access_block.exports
+aws_subnet.public[0]
+aws_subnet.public[1]
+aws_vpc.main
+random_id.bucket
+
+# EKS cluster
+---------------------------------------------------------------------------------------------------
+|                                         DescribeCluster                                         |
++----------+--------------------------------------------------------------------------------------+
+|  authMode|  API                                                                                 |
+|  name    |  go-k8s-operator-platform                                                            |
+|  oidc    |  https://oidc.eks.ap-southeast-2.amazonaws.com/id/D1745D2D65EC03BD1DB8EF26BF4DA512   |
+|  status  |  ACTIVE                                                                              |
+|  version |  1.35                                                                                |
++----------+--------------------------------------------------------------------------------------+
+
+# node group
+----------------------------------------------
+|              DescribeNodegroup             |
++-------------------------+-------+----------+
+|           ami           | size  | status   |
++-------------------------+-------+----------+
+|  AL2023_x86_64_STANDARD |  1    |  ACTIVE  |
++-------------------------+-------+----------+
+||               instanceTypes              ||
+|+------------------------------------------+|
+||  m7i-flex.large                          ||
+|+------------------------------------------+|
+
+# add-ons
+vpc-cni	v1.23.3-eksbuild.2	ACTIVE	{"enableNetworkPolicy":"true","env":{"ENABLE_PREFIX_DELEGATION":"true","WARM_PREFIX_TARGET":"1"}}
+coredns	v1.13.2-eksbuild.82	ACTIVE	None
+kube-proxy	v1.35.3-eksbuild.75	ACTIVE	None
+
+# ECR repositories and pushed images
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/go-k8s-operator-platform/platform-api
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/go-k8s-operator-platform/tenant-app
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/go-k8s-operator-platform/tenant-operator
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/go-k8s-operator-platform/platform-mcp
+<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/go-k8s-operator-platform/gitserver
+go-k8s-operator-platform/tenant-operator	None	11984075
+go-k8s-operator-platform/tenant-operator	None	1869
+go-k8s-operator-platform/tenant-operator	45771a7	11984075
+go-k8s-operator-platform/platform-api	None	1866
+go-k8s-operator-platform/platform-api	None	11845795
+go-k8s-operator-platform/platform-api	45771a7	11845795
+go-k8s-operator-platform/platform-mcp	None	1866
+go-k8s-operator-platform/platform-mcp	None	3837974
+go-k8s-operator-platform/platform-mcp	45771a7	3837974
+go-k8s-operator-platform/tenant-app	None	1864
+go-k8s-operator-platform/tenant-app	None	4558398
+go-k8s-operator-platform/tenant-app	45771a7	4558398
+go-k8s-operator-platform/gitserver	None	13983822
+go-k8s-operator-platform/gitserver	None	1836
+go-k8s-operator-platform/gitserver	45771a7	13983822
+
+# S3 export bucket and IRSA role
+go-k8s-operator-platform-exports-c0be86 in ap-southeast-2
+{
+    "StringEquals": {
+        "oidc.eks.ap-southeast-2.amazonaws.com/id/D1745D2D65EC03BD1DB8EF26BF4DA512:sub": "system:serviceaccount:platform:platform-api",
+        "oidc.eks.ap-southeast-2.amazonaws.com/id/D1745D2D65EC03BD1DB8EF26BF4DA512:aud": "sts.amazonaws.com"
+    }
+}
+
+# no NAT gateway, public subnets
+subnet-08f34e5ae3c836c6e	ap-southeast-2a	10.50.0.0/20	True
+subnet-0284f8e284706cf62	ap-southeast-2b	10.50.16.0/20	True
+NAT gateways: 0

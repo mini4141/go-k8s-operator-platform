@@ -1,0 +1,35 @@
+== PeerAuthentication (mesh-wide)
+NAMESPACE      NAME      MODE     AGE
+istio-system   default   STRICT   13m
+
+== 1. API (in the mesh) calls the tenant workload: the request arrives over mutual TLS
+   The workload echoes X-Forwarded-Client-Cert, which the receiving sidecar only sets for mTLS peers.
+{
+    "response": {
+        "mtls": true,
+        "peerIdentity": "spiffe://cluster.local/ns/platform/sa/platform-api",
+        "served": 16,
+        "team": "payments",
+        "tenant": "team-alpha",
+        "time": "2026-12-12T18:51:15Z"
+    },
+    "status": 200,
+    "url": "http://app.tenant-team-alpha.svc.cluster.local/"
+}
+
+== 2. A pod without a sidecar, in the platform namespace (allowed by the network policy), sends plain text
+   to the same workload: STRICT mTLS rejects it
+000
+pod platform/mesh-outsider terminated (Error)
+plaintext request failed (connection reset by the tenant sidecar), as expected
+
+== 3. Canary route: 50 calls from the in-mesh client pod to the API, counted by X-Api-Version
+NAME                                              GATEWAYS   HOSTS                                         AGE
+virtualservice.networking.istio.io/platform-api              ["platform-api.platform.svc.cluster.local"]   14m
+
+NAME                                               HOST                                      AGE
+destinationrule.networking.istio.io/platform-api   platform-api.platform.svc.cluster.local   14m
+     12 canary
+     38 stable
+
+PASS mesh checks

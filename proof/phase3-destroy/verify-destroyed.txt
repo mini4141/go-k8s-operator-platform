@@ -1,0 +1,19 @@
+# 2026-12-12T19:08:21Z region ap-southeast-2, tag Project=go-k8s-operator-platform
+OK    EKS clusters: none
+OK    EC2 instances (running): none
+OK    EBS volumes: none
+OK    Load balancers (v2): none
+OK    Classic load balancers: none
+OK    NAT gateways: none
+OK    Elastic IPs: none
+OK    ECR repositories: none
+OK    S3 buckets: none
+OK    VPCs: none
+
+# tagging API (can lag by minutes; each hit is confirmed above by a direct describe call)
+arn:aws:ec2:ap-southeast-2:<account-id>:instance/i-0abe6f7e5fd3f7f78
+arn:aws:ec2:ap-southeast-2:<account-id>:volume/vol-016d7feb61ecffd04
+
+# non-billable leftovers (IAM)
+
+RESULT: nothing billable left

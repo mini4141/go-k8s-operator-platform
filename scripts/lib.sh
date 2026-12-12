@@ -5,7 +5,11 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export ROOT
 cd "$ROOT"
 [ -f .env ] || cp .env.example .env
-set -a; source .env; set +a
+# .env gives defaults only: variables already set by the caller (deploy.sh) win.
+while IFS='=' read -r k v; do
+  case "$k" in ''|\#*) continue ;; esac
+  [ -z "${!k:-}" ] && export "$k=$v"
+done < .env
 
 export PROJECT=go-k8s-operator-platform
 export CLUSTER="${CLUSTER:-gkop}"                       # kind cluster name

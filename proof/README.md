@@ -29,7 +29,22 @@ Everything here is produced by scripts (`scripts/test-all.sh`, `scripts/capture-
 
 ## Phase 2: cloud (EKS)
 
-Filled in by `scripts/capture-proof.sh phase2-cloud`; see the section below once captured.
+Same demo on EKS 1.35 (one `m7i-flex.large` node, ap-southeast-2), from `scripts/capture-proof.sh phase2-cloud` and `scripts/cloud-resources.sh`. Window 17:45Z to 19:07Z on 2026-12-12.
+
+| Artifact | What it proves |
+|---|---|
+| `phase2-cloud/resources.txt` | Terraform state, EKS cluster and node group, VPC CNI config (prefix delegation, network policy), ECR images, S3 bucket, IRSA trust condition, no NAT gateway |
+| `phase2-cloud/logs/cloud-tenants.txt` | Node allocatable (40 pods), Tenants Ready on EKS, ArgoCD applications, pods running images from ECR |
+| `phase2-cloud/logs/cloud-gitops-sync.txt` | A Tenant committed to Git is synced by ArgoCD on EKS and built by the operator |
+| `phase2-cloud/logs/cloud-mcp-session.txt` | The scripted agent creates `team-beta` over MCP on EKS (answered by the canary API) and reads it to Ready |
+| `phase2-cloud/logs/cloud-s3-export.txt` | The API writes to the real S3 bucket with the IRSA web identity (no keys); read back with the CLI |
+| `phase2-cloud/logs/cloud-istio-mtls.txt` | STRICT mTLS with the API's SPIFFE identity, plaintext refused, canary 12 of 50 calls |
+| `phase2-cloud/logs/cloud-reconcile.txt` | Tenant removed from Git, pruned by ArgoCD, namespace removed by the finalizer; operator log |
+| `phase2-cloud/logs/cloud-prometheus-tenants.txt` | `tenants_total` scraped on EKS |
+| `phase2-cloud/screenshots/cloud-01-argocd.png` (spec name `01-cloud-argocd.png`) | ArgoCD on EKS: five applications Synced and Healthy |
+| `phase2-cloud/screenshots/cloud-01b-argocd-tenants.png` | Tenants application tree on EKS |
+| `phase2-cloud/screenshots/cloud-02-grafana.png` (spec name `02-cloud-grafana.png`) | Tenant dashboard on EKS with Loki operator logs |
+| `phase2-cloud/screenshots/cloud-02b-grafana-after-delete.png`, `cloud-04-prometheus.png` | Count after the Git removal; Prometheus query |
 
 ## Phase 3: destroy
 

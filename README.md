@@ -64,7 +64,7 @@ scripts/capture-proof.sh phase2-cloud
 scripts/destroy.sh && scripts/verify-destroyed.sh
 ```
 
-All AWS calls use the `deployer` profile in `ap-southeast-2`, and every resource is tagged `Project=go-k8s-operator-platform`.
+All AWS calls use the `deployer` profile in `ap-southeast-2`, and every resource is tagged `Project=go-k8s-operator-platform`. EKS runs one `m7i-flex.large` node (the account allows Free Tier eligible types only) with VPC CNI prefix delegation and network policies. The showcase ran 82 minutes and cost about 0.3 USD.
 
 ## Proof and write-up
 

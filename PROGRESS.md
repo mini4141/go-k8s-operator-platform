@@ -1,6 +1,6 @@
 # Progress
 
-Cloud window: not started.
+Cloud window: started 2026-12-12T17:45:21Z (first resource created by `scripts/deploy.sh`), hard limit 2 hours. Destroy finished 2026-12-12T19:07:21Z (82 minutes); `verify-destroyed.sh` exit 0.
 
 ## Disk baseline (2026-12-12, before Phase 0)
 
@@ -16,7 +16,7 @@ Cloud window: not started.
 - [x] Helm charts: `charts/` -> `logs/helm-lint.txt`
 - [x] GitOps with ArgoCD: `gitops/` -> `screenshots/01-argocd.png`
 - [x] Service mesh (Istio): `mesh/` -> `logs/istio-mtls.txt`
-- [ ] Terraform and AWS (EKS, ECR): `infra/` -> `phase2-cloud/resources.txt`
+- [x] Terraform and AWS (EKS, ECR): `infra/` -> `phase2-cloud/resources.txt`
 - [x] Ansible configuration: `ansible/` -> `logs/ansible-apply.txt`
 - [x] Jenkins pipeline: `ci/Jenkinsfile` -> `screenshots/03-ci.png`
 - [x] Prometheus, Grafana, Loki: `observability/` -> `screenshots/02-grafana.png`
@@ -34,12 +34,14 @@ Done 2026-12-12 at d7f4544: test-all green (Go, envtest, Helm, kind lifecycle, M
 - [x] `scripts/test-all.sh` green, CI green on `main`
 
 ## Phase 2: cloud (SPECS.md section 10)
-- [ ] `screenshots/01-cloud-argocd.png`, `02-cloud-grafana.png`
-- [ ] `logs/cloud-tenants.txt`, `resources.txt`
+First node group attempt failed: the account is on the Free Tier plan and refuses `t3.medium`; switched to `m7i-flex.large` (docs/DECISIONS.md). Cloud proof complete, including S3 through IRSA. Screenshots are named `cloud-01-argocd.png` and `cloud-02-grafana.png`.
+- [x] `screenshots/01-cloud-argocd.png`, `02-cloud-grafana.png`
+- [x] `logs/cloud-tenants.txt`, `resources.txt`
 
 ## Phase 3: destroy (SPECS.md section 11)
-- [ ] `destroy.sh` (Tenants, ArgoCD apps, LoadBalancers, ECR, S3, terraform destroy)
-- [ ] `verify-destroyed.sh`: no EKS, ECR, load balancers or volumes
+30 resources destroyed; verify found nothing billable (`proof/phase3-destroy/verify-destroyed.txt`).
+- [x] `destroy.sh` (Tenants, ArgoCD apps, LoadBalancers, ECR, S3, terraform destroy)
+- [x] `verify-destroyed.sh`: no EKS, ECR, load balancers or volumes
 
 ## Phase 4: write-up
-- [ ] `docs/PORTFOLIO.md`, `README.md`
+- [x] `docs/PORTFOLIO.md`, `README.md`

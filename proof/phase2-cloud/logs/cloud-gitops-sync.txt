@@ -1,0 +1,39 @@
+# 2026-12-12T18:47:45Z commit gitops/tenants/team-alpha.yaml to the in-cluster Git repo
+10d60dd feat: add tenant team-alpha
+ gitops/tenants/team-alpha.yaml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+# ArgoCD picks up the commit (no kubectl apply)
+tenants app: sync=Synced health=Healthy revision=10d60dd01c22e486042fad185770ea503b518c6b
+  synced resource: Tenant/team-alpha Synced
+tenant.platform.example.dev/team-alpha condition met
+
+NAME         TEAM       PHASE   NAMESPACE           AGE
+demo         platform   Ready   tenant-demo         10m
+team-alpha   payments   Ready   tenant-team-alpha   12s
+
+# objects created by the operator
+NAME                STATUS   AGE   LABELS
+tenant-team-alpha   Active   14s   app.kubernetes.io/managed-by=tenant-operator,istio-injection=enabled,kubernetes.io/metadata.name=tenant-team-alpha,platform.example.dev/team=payments,platform.example.dev/tenant=team-alpha
+NAME                         REQUEST                                                           LIMIT   AGE
+resourcequota/tenant-quota   pods: 1/10, requests.cpu: 30m/500m, requests.memory: 56Mi/512Mi           16s
+
+NAME                                               POD-SELECTOR   AGE
+networkpolicy.networking.k8s.io/tenant-isolation   <none>         16s
+
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/app   1/1     1            1           17s
+
+NAME          TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)   AGE
+service/app   ClusterIP   172.20.109.187   <none>        80/TCP    17s
+
+NAME                       READY   STATUS    RESTARTS   AGE
+pod/app-7645898cc8-ndzzl   2/2     Running   0          17s
+
+# all ArgoCD applications
+NAME              SYNC STATUS   HEALTH STATUS
+mesh              Synced        Healthy
+platform          Synced        Healthy
+platform-api      Synced        Healthy
+tenant-operator   Synced        Healthy
+tenants           Synced        Healthy

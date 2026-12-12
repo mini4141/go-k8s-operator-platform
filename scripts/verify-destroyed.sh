@@ -5,6 +5,7 @@ source scripts/cloud-lib.sh
 aws_check
 TAG=Project=$PROJECT
 left=0
+exec > >(redact) 2>&1   # account id and IP never reach the saved output
 check() { # description, command printing remaining ids (empty = clean)
   local what="$1"; shift
   local out; out="$("$@" 2>/dev/null | tr -d '\r' | sed '/^None$/d;/^$/d' || true)"

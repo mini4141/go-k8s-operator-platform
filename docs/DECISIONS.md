@@ -14,3 +14,4 @@ One line each: date, decision, reason.
 - 2026-12-12: Observability: prometheus-community/prometheus (server only) and grafana/grafana charts; Loki 3.7 single binary and Promtail 3.6 as plain manifests built with Kustomize.
 - 2026-12-12: Ansible targets the kind node through the Docker connection plugin (no SSH, per the guardrails); it is local only.
 - 2026-12-12: Helm, kind and the Helm repo cache use `.local/` (HELM_*_HOME) so nothing grows outside the repo.
+- 2026-12-12: EKS node `m7i-flex.large` instead of `t3.medium`: the AWS account is on the Free Tier plan, which refuses instance types that are not Free Tier eligible (the node group could not launch t3.medium). m7i-flex.large is the smallest eligible x86 type with enough memory for ArgoCD, Istio and the observability stack. Prefix delegation and maxPods 40 stay.

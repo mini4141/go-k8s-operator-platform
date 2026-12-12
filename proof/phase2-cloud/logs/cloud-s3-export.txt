@@ -1,0 +1,22 @@
+# POST /tenants/team-alpha/export (the API writes a snapshot to the export bucket)
+{"exported":"s3://go-k8s-operator-platform-exports-c0be86/tenants/team-alpha.json"}
+
+# the API pod has no static keys: the SDK uses the IRSA web identity token
+service account annotation: arn:aws:iam::<account-id>:role/go-k8s-operator-platform-api
+AWS_ROLE_ARN
+AWS_WEB_IDENTITY_TOKEN_FILE
+# read it back from S3 with the deployer profile
+2026-12-13 01:51:01        311 team-alpha.json
+{
+  "exportedAt": "2026-12-12T18:51:00Z",
+  "exportedBy": "stable",
+  "tenant": {
+    "name": "team-alpha",
+    "team": "payments",
+    "cpu": "500m",
+    "memory": "512Mi",
+    "phase": "Ready",
+    "namespace": "tenant-team-alpha",
+    "message": "namespace, quota, network policy and workload in place"
+  }
+}
